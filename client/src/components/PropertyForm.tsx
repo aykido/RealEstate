@@ -347,32 +347,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
                   )}
                 />
 
-                {(categories as any[])?.length > 0 && (
-                  <FormField
-                    control={form.control}
-                    name="categoryId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Kategori</FormLabel>
-                        <Select onValueChange={(value) => field.onChange(parseInt(value))} value={field.value?.toString()}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Kategori seçin" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {(categories as any[])?.map((category: any) => (
-                              <SelectItem key={category.id} value={category.id.toString()}>
-                                {category.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                )}
+
               </CardContent>
             </Card>
           </TabsContent>
