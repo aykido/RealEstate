@@ -10,6 +10,7 @@ import PropertyManagement from "@/pages/PropertyManagement";
 import UserManagement from "@/pages/UserManagement";
 import Admin from "@/pages/Admin";
 import PropertyDetail from "@/pages/PropertyDetail";
+import AdminProperties from "@/pages/AdminProperties";
 import NotFound from "@/pages/not-found";
 
 function Router() {

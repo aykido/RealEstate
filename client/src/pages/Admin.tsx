@@ -9,20 +9,8 @@ export default function Admin() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading, user } = useAuth();
 
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      toast({
-        title: "Yetkisiz Erişim",
-        description: "Admin paneline erişmek için giriş yapmanız gerekiyor...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 1500);
-      return;
-    }
-  }, [isAuthenticated, isLoading, toast]);
+  // Show login form if not authenticated
+  const showLoginForm = !isLoading && !isAuthenticated;
 
   const handleLogout = () => {
     window.location.href = "/api/logout";
@@ -43,16 +31,72 @@ export default function Admin() {
     );
   }
 
-  if (!isAuthenticated) {
+  if (showLoginForm) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <Shield className="h-16 w-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">Yetkisiz Erişim</h1>
-          <p className="text-gray-600 mb-4">Admin paneline erişim için giriş yapmanız gerekiyor.</p>
-          <Button onClick={() => window.location.href = "/api/login"}>
-            Giriş Yap
-          </Button>
+      <div className="min-h-screen bg-gray-50">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b">
+          <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-sm">A</span>
+              </div>
+              <span className="text-xl font-bold text-gray-800">AraziSat</span>
+              <span className="text-sm text-gray-500">Admin Giriş</span>
+            </div>
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={() => window.location.href = '/'}
+            >
+              Ana Sayfa
+            </Button>
+          </div>
+        </header>
+
+        {/* Login Form */}
+        <div className="flex items-center justify-center min-h-[calc(100vh-80px)]">
+          <Card className="w-full max-w-md">
+            <CardHeader className="text-center">
+              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="h-8 w-8 text-white" />
+              </div>
+              <CardTitle className="text-2xl">Admin Paneli</CardTitle>
+              <p className="text-gray-600">
+                AraziSat yönetim paneline erişim için giriş yapın
+              </p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center space-x-3">
+                  <Lock className="h-5 w-5 text-green-600" />
+                  <div>
+                    <h4 className="font-medium text-green-800">Güvenli Giriş</h4>
+                    <p className="text-sm text-green-700">
+                      Admin yetkileriniz Replit hesabınız ile doğrulanacak
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <Button 
+                onClick={() => window.location.href = "/api/login"}
+                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                size="lg"
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                Admin Olarak Giriş Yap
+              </Button>
+              <div className="text-center">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => window.location.href = '/'}
+                >
+                  Ana sayfaya dön
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     );
@@ -94,46 +138,61 @@ export default function Admin() {
           <p className="text-gray-600">AraziSat platformunu buradan yönetebilirsiniz.</p>
         </div>
 
-        {/* Admin Actions Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={handleDashboard}>
+        {/* Admin Navigation */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => window.location.href = '/admin/properties'}>
             <CardHeader className="text-center">
               <Settings className="h-12 w-12 text-green-600 mx-auto mb-4" />
-              <CardTitle>Ana Dashboard</CardTitle>
+              <CardTitle>İlan Yönetimi</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 text-center text-sm">
-                Emlak yönetimi ve genel kontrol paneli
+                Arazi ilanlarını görüntüle, düzenle ve yönet
               </p>
               <Button className="w-full mt-4 bg-green-600 hover:bg-green-700">
-                Dashboard'a Git
+                İlanları Yönet
               </Button>
             </CardContent>
           </Card>
 
-          <Card className="hover:shadow-lg transition-shadow">
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => window.location.href = '/admin/new-property'}>
             <CardHeader className="text-center">
               <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-              <CardTitle>Güvenlik Ayarları</CardTitle>
+              <CardTitle>Yeni İlan Ekle</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 text-center text-sm">
-                Platform güvenliği ve erişim kontrolü
+                Yeni arazi ilanı oluştur ve yayınla
               </p>
-              <Button className="w-full mt-4" variant="outline">
-                Yakında
+              <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
+                İlan Ekle
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={handleDashboard}>
+            <CardHeader className="text-center">
+              <Lock className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+              <CardTitle>Genel Dashboard</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 text-center text-sm">
+                Platform istatistikleri ve genel görünüm
+              </p>
+              <Button className="w-full mt-4 bg-purple-600 hover:bg-purple-700">
+                Dashboard
               </Button>
             </CardContent>
           </Card>
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardHeader className="text-center">
-              <Lock className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-              <CardTitle>Sistem Ayarları</CardTitle>
+              <Settings className="h-12 w-12 text-gray-600 mx-auto mb-4" />
+              <CardTitle>Site Ayarları</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 text-center text-sm">
-                Platform konfigürasyonu ve ayarlar
+                AraziSat platform ayarları
               </p>
               <Button className="w-full mt-4" variant="outline">
                 Yakında
