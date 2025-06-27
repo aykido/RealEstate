@@ -268,32 +268,17 @@ export default function AdminProperties() {
                       <Eye className="h-3 w-3 mr-1" />
                       Görüntüle
                     </Button>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setSelectedProperty(property)}
-                        >
-                          <Edit className="h-3 w-3 mr-1" />
-                          Düzenle
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-                        <DialogHeader>
-                          <DialogTitle>İlan Düzenle: {selectedProperty?.title}</DialogTitle>
-                        </DialogHeader>
-                        {selectedProperty && (
-                          <PropertyForm 
-                            property={selectedProperty}
-                            onSuccess={() => {
-                              setSelectedProperty(null);
-                              queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
-                            }}
-                          />
-                        )}
-                      </DialogContent>
-                    </Dialog>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setSelectedProperty(property);
+                        setShowPropertyForm(true);
+                      }}
+                    >
+                      <Edit className="h-3 w-3 mr-1" />
+                      Düzenle
+                    </Button>
                     <Button
                       size="sm"
                       variant="outline"
@@ -333,6 +318,25 @@ export default function AdminProperties() {
               queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
             }}
           />
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Property Dialog */}
+      <Dialog open={showPropertyForm} onOpenChange={setShowPropertyForm}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>İlan Düzenle: {selectedProperty?.title}</DialogTitle>
+          </DialogHeader>
+          {selectedProperty && (
+            <PropertyForm 
+              property={selectedProperty}
+              onSuccess={() => {
+                setShowPropertyForm(false);
+                setSelectedProperty(null);
+                queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
+              }}
+            />
+          )}
         </DialogContent>
       </Dialog>
     </div>
