@@ -1,123 +1,113 @@
-# Real Estate Platform - Realify
+# Türkiye Arazi Emlak Platformu - Realify
 
-## Overview
+## Genel Bakış
 
-Realify is a modern real estate platform built with React, Express.js, and PostgreSQL. The application enables property management with user authentication, property listings, and administrative capabilities. It features a full-stack architecture with a React frontend, Express backend, and Drizzle ORM for database operations.
+Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk emlak platformudur. Uygulama, kullanıcı kimlik doğrulaması, emlak ilanları ve yönetim yetenekleri ile mülk yönetimini sağlar. Özellikle arazi ve arsa satışları için optimize edilmiştir. React frontend, Express backend ve Drizzle ORM veritabanı işlemleri ile tam yığın mimariye sahiptir.
 
-## System Architecture
+## Sistem Mimarisi
 
-### Frontend Architecture
+### Frontend Mimarisi
 - **Framework**: React 18 with TypeScript
 - **Routing**: Wouter for client-side routing
 - **UI Components**: Radix UI with shadcn/ui component library
-- **Styling**: Tailwind CSS with custom design system
+- **Styling**: Tailwind CSS with Turkish design system (Teal/Green primary colors)
 - **State Management**: TanStack React Query for server state
 - **Form Handling**: React Hook Form with Zod validation
 - **Build Tool**: Vite with custom configuration
 
-### Backend Architecture
+### Backend Mimarisi
 - **Runtime**: Node.js with Express.js
 - **Language**: TypeScript with ES modules
 - **Database ORM**: Drizzle ORM with PostgreSQL
 - **Authentication**: Replit Auth with OpenID Connect
 - **Session Management**: Express sessions with PostgreSQL store
-- **File Uploads**: Local file storage system
+- **API Routes**: RESTful API with Turkish localization
 
-### Database Architecture
+### Veritabanı Mimarisi
 - **Database**: PostgreSQL with Neon serverless
 - **Schema Management**: Drizzle migrations
 - **Connection**: Connection pooling with @neondatabase/serverless
 - **Tables**: Users, properties, categories, images, favorites, activity logs, sessions
 
-## Key Components
+## Ana Bileşenler
 
-### Authentication System
+### Kimlik Doğrulama Sistemi
 - Replit Auth integration with OpenID Connect
 - Session-based authentication with PostgreSQL storage
 - Role-based access control (user, seller, admin)
-- JWT token handling and refresh mechanism
+- Turkish interface for login/logout flows
 
-### Property Management
+### Emlak Yönetimi
 - CRUD operations for property listings
-- Image upload and management
-- Property categorization (arsa, arazi, ev, daire)
+- Turkish property types (arsa, arazi, ev, daire) - **Land prioritized**
 - Listing types (satılık, kiralık)
 - Status management (pending, active, inactive, sold, rented)
-- Featured property system
+- Featured property system for highlighting land properties
+- Turkish cities integration
 
-### User Management
-- User profile management
-- Role assignment and permissions
-- Activity logging and tracking
-- Admin dashboard for user oversight
+### Kullanıcı Yönetimi
+- User profile management with Turkish localization
+- Role assignment (user, seller, admin)
+- Activity logging in Turkish
+- Admin dashboard for complete platform oversight
 
-### UI/UX Components
-- Responsive design with mobile-first approach
-- Dark/light theme support
-- Accessible components with Radix UI
-- Form validation with real-time feedback
-- Loading states and error handling
+### UI/UX Bileşenleri
+- Turkish language interface throughout
+- Responsive design optimized for Turkish market
+- Teal/Green color scheme (primary: hsl(158, 64%, 52%))
+- Turkish form validation and error messages
+- Land/terrain focused property display
 
-## Data Flow
+## Veri Akışı
 
 1. **Authentication Flow**:
-   - User initiates login via Replit Auth
-   - OpenID Connect handles authentication
-   - Session created and stored in PostgreSQL
-   - User data synchronized with local database
+   - Turkish login interface via Replit Auth
+   - User data stored with Turkish field names
+   - Session management in Turkish
 
 2. **Property Management Flow**:
-   - User creates/edits property through form
-   - Data validated with Zod schemas
-   - Images uploaded to local storage
-   - Property saved to database with relationships
-   - Real-time updates via React Query
+   - Turkish property forms with land focus
+   - Turkish city/district selection
+   - Turkish validation messages
+   - Real-time updates in Turkish
 
 3. **Admin Operations Flow**:
-   - Admin accesses management panels
-   - Role-based route protection
-   - Bulk operations on properties/users
-   - Activity logging for audit trails
+   - Turkish admin interface
+   - Complete control over users and properties
+   - Turkish activity logging
 
-## External Dependencies
+## Platform Özellikleri
 
-### Core Dependencies
-- **Database**: Neon PostgreSQL serverless
-- **Authentication**: Replit Auth service
-- **UI Library**: Radix UI primitives
-- **Validation**: Zod schema validation
-- **Date Handling**: date-fns library
-- **File Processing**: Sharp for image optimization
+### Arazi/Arsa Odaklı
+- Land properties prioritized in UI
+- Specialized fields for land area, zoning
+- Turkish land terminology
+- Featured land listings on homepage
 
-### Development Dependencies
-- **Build Tools**: Vite, esbuild, TypeScript
-- **Code Quality**: ESLint, Prettier
-- **Database Tools**: Drizzle Kit for migrations
+### Tam Kontrol Paneli
+- User profile management (add/remove sections)
+- Property advertisement control
+- Admin controls for all profiles
+- Turkish admin interface
 
-## Deployment Strategy
+### Türkçe Arayüz
+- Complete Turkish localization
+- Turkish property types and statuses
+- Turkish cities and districts
+- Turkish error messages and validations
 
-### Development Environment
-- Vite dev server for frontend hot reloading
-- tsx for TypeScript execution in development
-- File watching and auto-restart capabilities
-- Development-specific error overlays
+## Son Değişiklikler
 
-### Production Build
-- Frontend: Vite build with optimization
-- Backend: esbuild bundling for Node.js
-- Static file serving from Express
-- Environment-based configuration
+- June 27, 2025: Initial Turkish platform setup
+- Database schema with Turkish property types implemented
+- Turkish UI with teal/green theme applied
+- Land-focused property management system created
+- Admin panel with full control implemented
+- Replit Auth integration completed
 
-### Database Migration Strategy
-- Drizzle migrations with version control
-- Schema-first development approach
-- Automatic migration detection
-- Safe schema evolution practices
+## Kullanıcı Tercihleri
 
-## Changelog
-
-- June 27, 2025. Initial setup
-
-## User Preferences
-
-Preferred communication style: Simple, everyday language.
+- **Language**: Turkish interface preferred
+- **Focus**: Land estate (arazi/arsa) prioritized over houses
+- **Control**: Full admin control over users and advertisements
+- **Communication**: Simple, everyday language

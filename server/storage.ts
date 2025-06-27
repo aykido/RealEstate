@@ -295,20 +295,27 @@ export class DatabaseStorage implements IStorage {
   } = {}): Promise<{ users: User[]; total: number }> {
     const { role, isActive, limit = 20, offset = 0 } = filters;
 
-    let query = db.select().from(users);
     const conditions = [];
-
     if (role) conditions.push(eq(users.role, role));
     if (isActive !== undefined) conditions.push(eq(users.isActive, isActive));
 
+    let usersData;
     if (conditions.length > 0) {
-      query = query.where(and(...conditions));
+      usersData = await db
+        .select()
+        .from(users)
+        .where(and(...conditions))
+        .orderBy(desc(users.createdAt))
+        .limit(limit)
+        .offset(offset);
+    } else {
+      usersData = await db
+        .select()
+        .from(users)
+        .orderBy(desc(users.createdAt))
+        .limit(limit)
+        .offset(offset);
     }
-
-    const usersData = await query
-      .orderBy(desc(users.createdAt))
-      .limit(limit)
-      .offset(offset);
 
     const [{ count: total }] = await db
       .select({ count: count() })
