@@ -23,10 +23,12 @@ export default function AdminProperties() {
 
   // Use real data from API instead of mock data
 
-  const { data: properties = mockProperties, isLoading: propertiesLoading } = useQuery({
+  const { data: propertiesData, isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
     enabled: isAuthenticated
   });
+
+  const properties = (propertiesData as any)?.properties || [];
 
   const deleteMutation = useMutation({
     mutationFn: async (id: number) => {
@@ -202,7 +204,7 @@ export default function AdminProperties() {
               <Card key={property.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                 <div className="relative">
                   <img 
-                    src={property.images?.[0]?.url || "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop"}
+                    src={property.images?.[0]?.imageUrl || "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop"}
                     alt={property.title}
                     className="w-full h-48 object-cover"
                   />

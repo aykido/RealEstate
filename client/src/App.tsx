@@ -37,6 +37,10 @@ function Router() {
           />
         }
       </Route>
+      <Route path="/admin/properties" component={AdminProperties} />
+      <Route path="/admin/new-property">
+        {() => <AdminProperties />}
+      </Route>
       {isAuthenticated && (
         <>
           <Route path="/dashboard" component={Dashboard} />
