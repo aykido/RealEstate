@@ -77,7 +77,10 @@ export default function Landing() {
                 <span className="text-sm">Merkez Mahallesi, Cumhuriyet Caddesi No:45</span>
               </div>
               <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.250.000</div>
-              <Button className="w-full bg-green-600 hover:bg-green-700">
+              <Button 
+                className="w-full bg-green-600 hover:bg-green-700"
+                onClick={() => window.location.href = '/property/1'}
+              >
                 Detayları Gör
               </Button>
             </CardContent>
@@ -101,7 +104,10 @@ export default function Landing() {
                 <span className="text-sm">Yenimahalle Mahallesi, Atatürk Bulvarı Üzeri</span>
               </div>
               <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.200.000</div>
-              <Button className="w-full bg-green-600 hover:bg-green-700">
+              <Button 
+                className="w-full bg-green-600 hover:bg-green-700"
+                onClick={() => window.location.href = '/property/2'}
+              >
                 Detayları Gör
               </Button>
             </CardContent>
@@ -127,7 +133,10 @@ export default function Landing() {
                 <span className="text-sm">Küçük Mahalle, Tarım Bölgesi</span>
               </div>
               <div className="text-orange-600 font-bold text-xl mb-3">₺ 450.000</div>
-              <Button className="w-full bg-green-600 hover:bg-green-700">
+              <Button 
+                className="w-full bg-green-600 hover:bg-green-700"
+                onClick={() => window.location.href = '/property/3'}
+              >
                 Detayları Gör
               </Button>
             </CardContent>
@@ -151,7 +160,10 @@ export default function Landing() {
                 <span className="text-sm">Çamlıktepe Tepecik Mira. Sitesi</span>
               </div>
               <div className="text-orange-600 font-bold text-xl mb-3">₺ 850.000</div>
-              <Button className="w-full bg-green-600 hover:bg-green-700">
+              <Button 
+                className="w-full bg-green-600 hover:bg-green-700"
+                onClick={() => window.location.href = '/property/4'}
+              >
                 Detayları Gör
               </Button>
             </CardContent>
