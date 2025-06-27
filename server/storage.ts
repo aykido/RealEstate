@@ -124,16 +124,6 @@ export class DatabaseStorage implements IStorage {
       search,
     } = filters;
 
-    let query = db
-      .select({
-        property: properties,
-        user: users,
-        category: categories,
-      })
-      .from(properties)
-      .leftJoin(users, eq(properties.userId, users.id))
-      .leftJoin(categories, eq(properties.categoryId, categories.id));
-
     const conditions = [];
     if (userId) conditions.push(eq(properties.userId, userId));
     if (status) conditions.push(eq(properties.status, status));
@@ -151,14 +141,35 @@ export class DatabaseStorage implements IStorage {
       );
     }
 
+    let propertiesData;
     if (conditions.length > 0) {
-      query = query.where(and(...conditions));
+      propertiesData = await db
+        .select({
+          property: properties,
+          user: users,
+          category: categories,
+        })
+        .from(properties)
+        .leftJoin(users, eq(properties.userId, users.id))
+        .leftJoin(categories, eq(properties.categoryId, categories.id))
+        .where(and(...conditions))
+        .orderBy(desc(properties.createdAt))
+        .limit(limit)
+        .offset(offset);
+    } else {
+      propertiesData = await db
+        .select({
+          property: properties,
+          user: users,
+          category: categories,
+        })
+        .from(properties)
+        .leftJoin(users, eq(properties.userId, users.id))
+        .leftJoin(categories, eq(properties.categoryId, categories.id))
+        .orderBy(desc(properties.createdAt))
+        .limit(limit)
+        .offset(offset);
     }
-
-    const propertiesData = await query
-      .orderBy(desc(properties.createdAt))
-      .limit(limit)
-      .offset(offset);
 
     // Get images for each property
     const propertyIds = propertiesData.map(p => p.property.id);

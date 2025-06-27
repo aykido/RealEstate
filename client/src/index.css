@@ -15,11 +15,8 @@
   --input: hsl(20, 5.9%, 90%);
   --primary: hsl(158, 64%, 52%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --primary-dark: hsl(158, 64%, 42%);
-  --primary-light: hsl(158, 64%, 62%);
   --secondary: hsl(217, 91%, 60%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --secondary-light: hsl(217, 91%, 70%);
   --accent: hsl(43, 96%, 56%);
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84.2%, 60.2%);
@@ -73,11 +70,29 @@
   }
   
   .btn-primary {
-    @apply bg-primary hover:bg-primary-dark text-primary-foreground font-medium px-4 py-2 rounded-lg transition-colors;
+    background-color: hsl(158, 64%, 52%);
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background-color: hsl(158, 64%, 42%);
   }
   
   .btn-secondary {
-    @apply bg-secondary hover:bg-secondary-light text-secondary-foreground font-medium px-4 py-2 rounded-lg transition-colors;
+    background-color: hsl(217, 91%, 60%);
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+  }
+  
+  .btn-secondary:hover {
+    background-color: hsl(217, 91%, 50%);
   }
   
   .card-hover {

@@ -29,7 +29,7 @@ function Router() {
         <>
           <Route path="/" component={Dashboard} />
           <Route path="/properties" component={PropertyManagement} />
-          {user?.role === 'admin' && (
+          {(user as any)?.role === 'admin' && (
             <Route path="/users" component={UserManagement} />
           )}
         </>
