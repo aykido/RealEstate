@@ -114,6 +114,10 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Landing sayfası Ayser BOZALAN branding ile güncellendi
 - İletişim bilgileri ayserbozalan@gmail.com olarak değiştirildi
 - Footer'da "Hazırlayan Aykut BOZALAN" eklendi
+- Ana sayfa metni "Şahsımıza ait tapu araziler" olarak düzeltildi
+- Admin paneli için güvenlik ekranı eklendi (kullanıcı: admin, şifre: 23142314)
+- localStorage tabanlı admin oturum yönetimi (24 saat geçerli)
+- AdminLogin bileşeni ile güvenli admin erişimi sağlandı
 
 ## Kullanıcı Tercihleri
 

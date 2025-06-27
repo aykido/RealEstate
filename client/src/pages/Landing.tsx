@@ -31,7 +31,7 @@ export default function Landing() {
             Güvenilir Adres
           </h1>
           <p className="text-lg md:text-xl mb-8 text-green-100">
-            Şahsımıza tapu sahibi olduğumuz araziler için ilanlarımız aşağıdadır.<br />
+            Şahsımıza ait tapu araziler için ilanlarımız aşağıdadır.<br />
             İmarlı arsalardan tarım arazilerine, yatırım fırsatlarından dream<br />
             projelerinize uygun araziler burada.
           </p>
