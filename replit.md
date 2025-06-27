@@ -109,6 +109,11 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Veritabanına test ilanları eklendi
 - PropertyDetail sayfasında düzenle butonu kaldırıldı
 - Tam özellikli emlak düzenleme sistemi hazırlandı
+- PropertyForm schema validation sorunları çözüldü
+- Form submit işlemi tamamen çalışır durumda
+- Landing sayfası Ayser BOZALAN branding ile güncellendi
+- İletişim bilgileri ayserbozalan@gmail.com olarak değiştirildi
+- Footer'da "Hazırlayan Aykut BOZALAN" eklendi
 
 ## Kullanıcı Tercihleri
 

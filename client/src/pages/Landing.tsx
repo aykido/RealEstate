@@ -13,7 +13,7 @@ export default function Landing() {
               <span className="text-white font-bold text-sm">A</span>
             </div>
             <span className="text-xl font-bold text-gray-800">AraziSat</span>
-            <span className="text-sm text-gray-500">Arazi alım satım</span>
+            <span className="text-sm text-gray-500">Ayser BOZALAN</span>
           </div>
           <div className="flex items-center space-x-4">
             <Button variant="ghost" size="sm">
@@ -31,6 +31,7 @@ export default function Landing() {
             Güvenilir Adres
           </h1>
           <p className="text-lg md:text-xl mb-8 text-green-100">
+            Şahsımıza tapu sahibi olduğumuz araziler için ilanlarımız aşağıdadır.<br />
             İmarlı arsalardan tarım arazilerine, yatırım fırsatlarından dream<br />
             projelerinize uygun araziler burada.
           </p>
@@ -205,7 +206,7 @@ export default function Landing() {
               </div>
               <h3 className="font-bold text-lg mb-2">Uzman Danışmanlık</h3>
               <p className="text-gray-600 text-sm">
-                Almanya uzman ekibimizle her aşamada profesyonel destek
+                Her aşamada detaylı bilgilendirme
               </p>
             </div>
           </div>
@@ -224,15 +225,17 @@ export default function Landing() {
               size="lg" 
               variant="secondary"
               className="bg-white text-green-600 hover:bg-gray-100"
+              onClick={() => window.location.href = 'tel:05321234567'}
             >
-              Hemen Arayın: 0532 123 45 67
+              Bizimle iletişime geçin
             </Button>
             <Button 
               size="lg" 
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-green-600"
+              onClick={() => window.location.href = 'mailto:ayserbozalan@gmail.com'}
             >
-              E-posta Gönder
+              E-mail: ayserbozalan@gmail.com
             </Button>
           </div>
         </div>
@@ -248,7 +251,7 @@ export default function Landing() {
             <span className="text-lg font-bold">AraziSat</span>
           </div>
           <p className="text-gray-400 text-sm mb-4">
-            Türkiye'nin güvenilir arazi alım satım platformu
+            Hazırlayan Aykut BOZALAN
           </p>
         </div>
       </footer>
