@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { isUnauthorizedError } from "@/lib/authUtils";
+import AdminLogin from "./AdminLogin";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,18 +13,42 @@ import PropertyForm from "@/components/PropertyForm";
 import type { PropertyWithDetails } from "@shared/schema";
 
 export default function AdminProperties() {
-  const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProperty, setSelectedProperty] = useState<PropertyWithDetails | null>(null);
   const [showPropertyForm, setShowPropertyForm] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
 
-  // Use real data from API instead of mock data
+  useEffect(() => {
+    // Admin login kontrolü
+    const adminLoggedIn = localStorage.getItem("adminLoggedIn");
+    const loginTime = localStorage.getItem("adminLoginTime");
+    
+    if (adminLoggedIn === "true" && loginTime) {
+      const now = Date.now();
+      const loginTimestamp = parseInt(loginTime);
+      const sessionDuration = 24 * 60 * 60 * 1000; // 24 saat
+      
+      if (now - loginTimestamp < sessionDuration) {
+        setIsAdminLoggedIn(true);
+      } else {
+        localStorage.removeItem("adminLoggedIn");
+        localStorage.removeItem("adminLoginTime");
+      }
+    }
+    
+    setIsAuthLoading(false);
+  }, []);
+
+  const handleLogin = () => {
+    setIsAdminLoggedIn(true);
+  };
 
   const { data: propertiesData, isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
-    enabled: isAuthenticated
+    enabled: isAdminLoggedIn
   });
 
   const properties = (propertiesData as any)?.properties || [];
@@ -42,17 +65,6 @@ export default function AdminProperties() {
       });
     },
     onError: (error) => {
-      if (isUnauthorizedError(error as Error)) {
-        toast({
-          title: "Yetkisiz Erişim",
-          description: "Giriş yapılıyor...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
       toast({
         title: "Hata",
         description: "İlan silinirken bir hata oluştu.",
@@ -99,7 +111,7 @@ export default function AdminProperties() {
     }).format(parseInt(price));
   };
 
-  if (isLoading) {
+  if (isAuthLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -110,15 +122,16 @@ export default function AdminProperties() {
     );
   }
 
-  if (!isAuthenticated) {
+  if (!isAdminLoggedIn) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
+
+  if (propertiesLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">Yetkisiz Erişim</h1>
-          <p className="text-gray-600 mb-4">Bu sayfaya erişim için admin girişi gerekli.</p>
-          <Button onClick={() => window.location.href = "/admin"}>
-            Admin Paneli
-          </Button>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">İlanlar yükleniyor...</p>
         </div>
       </div>
     );
