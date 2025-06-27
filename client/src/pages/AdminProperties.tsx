@@ -280,8 +280,10 @@ export default function AdminProperties() {
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                        console.log("Edit button clicked", property);
                         setSelectedProperty(property);
                         setShowPropertyForm(true);
+                        console.log("Dialog should open now");
                       }}
                     >
                       <Edit className="h-3 w-3 mr-1" />
@@ -343,6 +345,7 @@ export default function AdminProperties() {
 
       {/* Edit Property Dialog */}
       <Dialog open={showPropertyForm} onOpenChange={(open) => {
+        console.log("Dialog onOpenChange", open);
         setShowPropertyForm(open);
         if (!open) {
           setSelectedProperty(null);
@@ -355,10 +358,12 @@ export default function AdminProperties() {
               Seçili ilanın bilgilerini düzenleyin.
             </DialogDescription>
           </DialogHeader>
+          {console.log("Dialog rendering, showPropertyForm:", showPropertyForm, "selectedProperty:", selectedProperty)}
           {selectedProperty && (
             <PropertyForm 
               property={selectedProperty}
               onSuccess={() => {
+                console.log("PropertyForm onSuccess called");
                 setShowPropertyForm(false);
                 setSelectedProperty(null);
                 queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
