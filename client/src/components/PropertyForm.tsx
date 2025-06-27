@@ -21,7 +21,19 @@ import { PropertyTypes, ListingTypes, Cities } from "@/types";
 import type { InsertProperty, PropertyWithDetails } from "@shared/schema";
 import { z } from "zod";
 
-const propertyFormSchema = insertPropertySchema.extend({
+const propertyFormSchema = z.object({
+  title: z.string().min(1, "Başlık gerekli"),
+  description: z.string().optional(),
+  price: z.string().min(1, "Fiyat gerekli"),
+  address: z.string().min(1, "Adres gerekli"),
+  city: z.string().min(1, "Şehir gerekli"),
+  district: z.string().optional(),
+  area: z.string().optional(),
+  propertyType: z.string().min(1, "Emlak tipi gerekli"),
+  listingType: z.string().min(1, "İlan tipi gerekli"),
+  bedrooms: z.number().optional(),
+  bathrooms: z.number().optional(),
+  categoryId: z.number().optional(),
   amenities: z.array(z.string()).optional(),
   images: z.array(z.string()).optional(),
   coordinates: z.object({
@@ -91,9 +103,12 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
       propertyType: property?.propertyType || "",
       listingType: property?.listingType || "",
       categoryId: property?.categoryId || undefined,
-      amenities: property?.amenities as string[] || [],
+      amenities: (property?.amenities as string[]) || [],
       images: property?.images?.map(img => img.imageUrl) || [],
-      coordinates: property?.coordinates as { lat: number; lng: number } || undefined,
+      coordinates: property?.coordinates ? {
+        lat: (property.coordinates as any).lat,
+        lng: (property.coordinates as any).lng
+      } : undefined,
     },
   });
 
@@ -184,6 +199,9 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
   });
 
   const onSubmit = (data: PropertyFormData) => {
+    console.log("Form submitted with data:", data);
+    console.log("Form errors:", form.formState.errors);
+    
     if (property) {
       updateMutation.mutate(data);
     } else {
@@ -329,7 +347,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
                   )}
                 />
 
-                {categories && (
+                {(categories as any[])?.length > 0 && (
                   <FormField
                     control={form.control}
                     name="categoryId"
@@ -343,7 +361,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            {categories.map((category: any) => (
+                            {(categories as any[])?.map((category: any) => (
                               <SelectItem key={category.id} value={category.id.toString()}>
                                 {category.name}
                               </SelectItem>
@@ -609,7 +627,15 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
           <Button type="button" variant="outline" onClick={onSuccess}>
             İptal
           </Button>
-          <Button type="submit" disabled={isPending}>
+          <Button 
+            type="submit" 
+            disabled={isPending}
+            onClick={() => {
+              console.log("Submit button clicked");
+              console.log("Form state:", form.formState);
+              console.log("Form values:", form.getValues());
+            }}
+          >
             {isPending ? (
               <div className="flex items-center space-x-2">
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
