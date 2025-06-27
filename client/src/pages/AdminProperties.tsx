@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ArrowLeft, Plus, Edit, Trash2, Eye, Search, MapPin } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { ArrowLeft, Plus, Edit, Trash2, Eye, Search, MapPin, Star } from "lucide-react";
 import PropertyForm from "@/components/PropertyForm";
 import type { PropertyWithDetails } from "@shared/schema";
 
@@ -262,7 +262,12 @@ export default function AdminProperties() {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => window.location.href = `/property/${property.id}`}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.location.href = `/property/${property.id}`;
+                      }}
                       className="flex-1"
                     >
                       <Eye className="h-3 w-3 mr-1" />
@@ -271,7 +276,10 @@ export default function AdminProperties() {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => {
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
                         setSelectedProperty(property);
                         setShowPropertyForm(true);
                       }}
@@ -282,15 +290,24 @@ export default function AdminProperties() {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => toggleFeaturedMutation.mutate(property)}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleFeaturedMutation.mutate(property);
+                      }}
                       className={property.featured ? "bg-orange-50" : ""}
                     >
+                      <Star className={`h-3 w-3 mr-1 ${property.featured ? 'fill-current' : ''}`} />
                       {property.featured ? "Öne Çıkarma" : "Öne Çıkar"}
                     </Button>
                     <Button
                       size="sm"
                       variant="destructive"
-                      onClick={() => {
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
                         if (confirm('Bu ilanı silmek istediğinizden emin misiniz?')) {
                           deleteMutation.mutate(property.id);
                         }
@@ -311,6 +328,9 @@ export default function AdminProperties() {
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Yeni İlan Ekle</DialogTitle>
+            <DialogDescription>
+              Yeni arazi ilanı eklemek için aşağıdaki formu doldurun.
+            </DialogDescription>
           </DialogHeader>
           <PropertyForm 
             onSuccess={() => {
@@ -322,10 +342,18 @@ export default function AdminProperties() {
       </Dialog>
 
       {/* Edit Property Dialog */}
-      <Dialog open={showPropertyForm} onOpenChange={setShowPropertyForm}>
+      <Dialog open={showPropertyForm} onOpenChange={(open) => {
+        setShowPropertyForm(open);
+        if (!open) {
+          setSelectedProperty(null);
+        }
+      }}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>İlan Düzenle: {selectedProperty?.title}</DialogTitle>
+            <DialogDescription>
+              Seçili ilanın bilgilerini düzenleyin.
+            </DialogDescription>
           </DialogHeader>
           {selectedProperty && (
             <PropertyForm 
