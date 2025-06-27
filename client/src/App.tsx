@@ -33,7 +33,7 @@ function Router() {
           <PropertyDetail 
             propertyId={params.id} 
             onBack={() => window.location.href = '/'}
-            onEdit={isAuthenticated ? () => window.location.href = '/dashboard' : undefined}
+
           />
         }
       </Route>

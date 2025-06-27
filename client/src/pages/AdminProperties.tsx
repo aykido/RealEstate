@@ -189,14 +189,17 @@ export default function AdminProperties() {
           </div>
         ) : filteredProperties.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-gray-600 mb-4">Henüz ilan bulunmuyor.</p>
-            <Button 
-              onClick={() => setShowAddForm(true)}
-              className="bg-green-600 hover:bg-green-700"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              İlk İlanınızı Ekleyin
-            </Button>
+            <p className="text-gray-600 mb-4">Henüz ilan bulunmuyor veya ilanlar yükleniyor.</p>
+            <div className="space-y-4">
+              <p className="text-sm text-gray-500">Veritabanında henüz ilan yoksa test ilanları ekleyebilirsiniz.</p>
+              <Button 
+                onClick={() => setShowAddForm(true)}
+                className="bg-green-600 hover:bg-green-700"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                İlk İlanınızı Ekleyin
+              </Button>
+            </div>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
