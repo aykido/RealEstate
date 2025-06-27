@@ -13,10 +13,9 @@ import type { PropertyWithDetails } from "@shared/schema";
 interface PropertyDetailProps {
   propertyId: string;
   onBack: () => void;
-  onEdit?: (property: PropertyWithDetails) => void;
 }
 
-export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyDetailProps) {
+export default function PropertyDetail({ propertyId, onBack }: PropertyDetailProps) {
   const { isAuthenticated } = useAuth();
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -25,33 +24,14 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
     message: ""
   });
 
-  const { data: property, isLoading } = useQuery({
+  const { data: propertyData, isLoading } = useQuery({
     queryKey: ["/api/properties", propertyId],
     enabled: !!propertyId
   });
 
-  // Mock data for demo - you can replace this with real property data from admin panel
-  const mockProperty = {
-    id: parseInt(propertyId),
-    title: "Merkez'de İmarlı Arsa",
-    description: "Şehir merkezinde konut imarlı arsa. Ana cadde üzerinde konumlanmış olan bu arsa, toplu taşıma araçlarına yakın mesafede bulunmaktadır. Elektrik, su, doğalgaz altyapısı hazır durumda. Yatırım için ideal bir fırsat.",
-    price: "850000",
-    address: "Merkez Mahallesi, Cumhuriyet Caddesi No:45",
-    city: "Ankara",
-    district: "Çankaya",
-    area: "1250",
-    status: "active",
-    propertyType: "arsa",
-    listingType: "satilik",
-    createdAt: new Date(),
-    images: [
-      { url: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop" },
-      { url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop" },
-      { url: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop" }
-    ]
-  };
+  const property = (propertyData as any);
 
-  const displayProperty = property || mockProperty;
+  const displayProperty = property;
 
   if (isLoading) {
     return (
@@ -110,12 +90,7 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
               <span className="text-lg font-bold">AraziSat</span>
             </div>
           </div>
-          {isAuthenticated && onEdit && (
-            <Button onClick={() => onEdit(displayProperty)} variant="outline" size="sm">
-              <Edit className="h-4 w-4 mr-2" />
-              Düzenle
-            </Button>
-          )}
+
         </div>
       </header>
 
