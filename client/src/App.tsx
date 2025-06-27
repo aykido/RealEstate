@@ -8,6 +8,7 @@ import Landing from "@/pages/Landing";
 import Dashboard from "@/pages/Dashboard";
 import PropertyManagement from "@/pages/PropertyManagement";
 import UserManagement from "@/pages/UserManagement";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,11 +25,15 @@ function Router() {
   return (
     <Switch>
       {!isAuthenticated ? (
-        <Route path="/" component={Landing} />
+        <>
+          <Route path="/" component={Landing} />
+          <Route path="/admin" component={Admin} />
+        </>
       ) : (
         <>
           <Route path="/" component={Dashboard} />
           <Route path="/properties" component={PropertyManagement} />
+          <Route path="/admin" component={Admin} />
           {(user as any)?.role === 'admin' && (
             <Route path="/users" component={UserManagement} />
           )}

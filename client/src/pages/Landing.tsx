@@ -1,146 +1,243 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Home, Building, Users, Shield } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { MapPin, Shield, Phone } from "lucide-react";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-light/10 to-secondary-light/10">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white border-b shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <Home className="h-8 w-8 text-primary" />
-              <span className="text-2xl font-bold text-gray-900">Realify</span>
+      <header className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-sm">A</span>
             </div>
-            <Button 
-              onClick={() => window.location.href = '/api/login'}
-              className="btn-primary"
-            >
-              Giriş Yap
+            <span className="text-xl font-bold text-gray-800">AraziSat</span>
+            <span className="text-sm text-gray-500">Arazi alım satım</span>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Button variant="ghost" size="sm">
+              Ana Sayfa
             </Button>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Türkiye'nin Modern
-            <span className="text-primary block">Emlak Platformu</span>
+      <div className="bg-gradient-to-r from-green-600 to-green-700 text-white py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Kaliteli Araziler İçin<br />
+            Güvenilir Adres
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Realify ile emlak dünyasında profesyonel bir deneyim yaşayın. 
-            Arsa, arazi, ev ve daire ilanlarınızı kolayca yönetin.
+          <p className="text-lg md:text-xl mb-8 text-green-100">
+            İmarlı arsalardan tarım arazilerine, yatırım fırsatlarından dream<br />
+            projelerinize uygun araziler burada.
           </p>
-          <Button 
-            size="lg"
-            onClick={() => window.location.href = '/api/login'}
-            className="btn-primary text-lg px-8 py-3"
-          >
-            Hemen Başlayın
-          </Button>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Neden Realify?
-            </h2>
-            <p className="text-lg text-gray-600">
-              Modern teknoloji ile emlak yönetimini kolaylaştırıyoruz
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="card-hover">
-              <CardHeader className="text-center">
-                <Building className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>İlan Yönetimi</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Arsa, arazi, ev ve daire ilanlarınızı kolayca ekleyin, düzenleyin ve yönetin.
-                </CardDescription>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover">
-              <CardHeader className="text-center">
-                <Users className="h-12 w-12 text-secondary mx-auto mb-4" />
-                <CardTitle>Kullanıcı Profilleri</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Emlakçı ve kullanıcı profillerini detaylı şekilde yönetin ve takip edin.
-                </CardDescription>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover">
-              <CardHeader className="text-center">
-                <Shield className="h-12 w-12 text-accent mx-auto mb-4" />
-                <CardTitle>Admin Kontrolü</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Güçlü admin paneli ile tüm platformu merkezi olarak kontrol edin.
-                </CardDescription>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover">
-              <CardHeader className="text-center">
-                <Home className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>Modern Arayüz</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Kullanıcı dostu, modern ve mobil uyumlu arayüz ile kolay kullanım.
-                </CardDescription>
-              </CardContent>
-            </Card>
+          <div className="flex flex-wrap justify-center gap-4 text-sm">
+            <div className="flex items-center space-x-2">
+              <span>📍</span>
+              <span>15+ Yıl Deneyim</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span>🛡️</span>
+              <span>Güvenilir İşlemler</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span>🏆</span>
+              <span>Hızlı Hizmet</span>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* CTA Section */}
-      <section className="py-20 gradient-primary">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-6">
-            Emlak Yönetiminizi Dijitalleştirin
-          </h2>
-          <p className="text-xl text-white/90 mb-8">
-            Realify ile modern emlak yönetiminin avantajlarını keşfedin.
-            Hemen ücretsiz hesabınızı oluşturun.
-          </p>
-          <Button 
-            size="lg"
-            variant="secondary"
-            onClick={() => window.location.href = '/api/login'}
-            className="text-lg px-8 py-3"
-          >
-            Ücretsiz Başlayın
-          </Button>
+      {/* Featured Properties */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">Öne Çıkan Araziler</h2>
+          <p className="text-gray-600">Farklı ihtiyaçlarınıza uygun kaliteli ve güvenilir arazi seçeneklerimize bakın:</p>
         </div>
-      </section>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
+          <Card className="overflow-hidden">
+            <div className="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop" 
+                alt="Merkez Arazi" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
+                Satılık
+              </div>
+            </div>
+            <CardContent className="p-4">
+              <h3 className="font-bold text-lg mb-2">Merkez Arazi İmarlı Arsa</h3>
+              <div className="flex items-center text-gray-600 mb-2">
+                <MapPin className="h-4 w-4 mr-1" />
+                <span className="text-sm">Merkez Mahallesi, Cumhuriyet Caddesi No:45</span>
+              </div>
+              <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.250.000</div>
+              <Button className="w-full bg-green-600 hover:bg-green-700">
+                Detayları Gör
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden">
+            <div className="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop" 
+                alt="Ticari Arsa" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
+                Yatırım Değerli
+              </div>
+            </div>
+            <CardContent className="p-4">
+              <h3 className="font-bold text-lg mb-2">Ticari İmarlı Köşe Parseli</h3>
+              <div className="flex items-center text-gray-600 mb-2">
+                <MapPin className="h-4 w-4 mr-1" />
+                <span className="text-sm">Yenimahalle Mahallesi, Atatürk Bulvarı Üzeri</span>
+              </div>
+              <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.200.000</div>
+              <Button className="w-full bg-green-600 hover:bg-green-700">
+                Detayları Gör
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+          <Card className="overflow-hidden">
+            <div className="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop" 
+                alt="Tarım Arazisi" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
+                Organik Üretim
+              </div>
+            </div>
+            <CardContent className="p-4">
+              <h3 className="font-bold text-lg mb-2">Tarım Arazisi - Organik Üretime Uygun</h3>
+              <div className="flex items-center text-gray-600 mb-2">
+                <MapPin className="h-4 w-4 mr-1" />
+                <span className="text-sm">Küçük Mahalle, Tarım Bölgesi</span>
+              </div>
+              <div className="text-orange-600 font-bold text-xl mb-3">₺ 450.000</div>
+              <Button className="w-full bg-green-600 hover:bg-green-700">
+                Detayları Gör
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden">
+            <div className="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop" 
+                alt="Villa Arsası" 
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
+                Villa İmarlı
+              </div>
+            </div>
+            <CardContent className="p-4">
+              <h3 className="font-bold text-lg mb-2">Panoramik Manzaralı Villa Arsası</h3>
+              <div className="flex items-center text-gray-600 mb-2">
+                <MapPin className="h-4 w-4 mr-1" />
+                <span className="text-sm">Çamlıktepe Tepecik Mira. Sitesi</span>
+              </div>
+              <div className="text-orange-600 font-bold text-xl mb-3">₺ 850.000</div>
+              <Button className="w-full bg-green-600 hover:bg-green-700">
+                Detayları Gör
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Why Choose Us */}
+      <div className="bg-gray-50 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4 text-gray-800">Neden AraziSat?</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MapPin className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="font-bold text-lg mb-2">Stratejik Konumlar</h3>
+              <p className="text-gray-600 text-sm">
+                Yatırım değeri yüksek, gelişmeye açık bölgelerdeki kaliteli arsalar
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="font-bold text-lg mb-2">Güvenilir İşlemler</h3>
+              <p className="text-gray-600 text-sm">
+                Tüm tapılar yasal güvence ile şeffaf süreçlerle güvenli alışveriş imkanı
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="font-bold text-lg mb-2">Uzman Danışmanlık</h3>
+              <p className="text-gray-600 text-sm">
+                Almanya uzman ekibimizle her aşamada profesyonel destek
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Contact CTA */}
+      <div className="bg-green-600 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">Hayalinizdeki Araziyi Bulun</h2>
+          <p className="text-lg text-green-100 mb-8">
+            Size özel arazi çözümleri için bizimle iletişime geçin.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              size="lg" 
+              variant="secondary"
+              className="bg-white text-green-600 hover:bg-gray-100"
+            >
+              Hemen Arayın: 0532 123 45 67
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-green-600"
+            >
+              E-posta Gönder
+            </Button>
+          </div>
+        </div>
+      </div>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="flex items-center justify-center space-x-2 mb-4">
-              <Home className="h-6 w-6" />
-              <span className="text-xl font-bold">Realify</span>
+      <footer className="bg-gray-800 text-white py-8">
+        <div className="container mx-auto px-4 text-center">
+          <div className="flex items-center justify-center space-x-2 mb-4">
+            <div className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-xs">A</span>
             </div>
-            <p className="text-gray-400">
-              Türkiye'nin modern emlak platformu
-            </p>
+            <span className="text-lg font-bold">AraziSat</span>
           </div>
+          <p className="text-gray-400 text-sm mb-4">
+            Türkiye'nin güvenilir arazi alım satım platformu
+          </p>
         </div>
       </footer>
     </div>
