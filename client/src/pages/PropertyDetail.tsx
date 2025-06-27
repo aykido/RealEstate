@@ -156,13 +156,13 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
                 <CardTitle>Fotoğraflar</CardTitle>
               </CardHeader>
               <CardContent>
-                {property.images && property.images.length > 0 ? (
+                {displayProperty.images && displayProperty.images.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {property.images.map((image, index) => (
+                    {displayProperty.images.map((image: any, index: number) => (
                       <div key={index} className="relative">
                         <img 
                           src={image.url} 
-                          alt={`${property.title} - ${index + 1}`}
+                          alt={`${displayProperty.title} - ${index + 1}`}
                           className="w-full h-48 object-cover rounded-lg"
                         />
                       </div>
@@ -197,7 +197,7 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 leading-relaxed">
-                  {property.description || `Şehir merkezinde konut imarlı arsa. Ana cadde üzerinde konumlanmış olan bu arsa, 
+                  {displayProperty.description || `Şehir merkezinde konut imarlı arsa. Ana cadde üzerinde konumlanmış olan bu arsa, 
                   toplu taşıma araçlarına yakın mesafede bulunmaktadır. Elektrik, su, doğalgaz altyapısı hazır durumda. 
                   Yatırım için ideal bir fırsat.`}
                 </p>
@@ -221,7 +221,7 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Alan:</span>
-                    <p className="font-medium">{property.area} m²</p>
+                    <p className="font-medium">{displayProperty.area} m²</p>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Durum:</span>
@@ -230,7 +230,7 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
                   <div>
                     <span className="text-sm text-gray-600">İlan Tarihi:</span>
                     <p className="font-medium">
-                      {new Date(property.createdAt).toLocaleDateString('tr-TR')}
+                      {new Date(displayProperty.createdAt).toLocaleDateString('tr-TR')}
                     </p>
                   </div>
                   <div>
@@ -309,15 +309,15 @@ export default function PropertyDetail({ propertyId, onBack, onEdit }: PropertyD
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-sm text-gray-600">Fiyat:</span>
-                  <span className="font-bold text-green-600">{formatPrice(property.price)}</span>
+                  <span className="font-bold text-green-600">{formatPrice(parseInt(displayProperty.price))}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-sm text-gray-600">m² Fiyatı:</span>
-                  <span className="font-medium">₺{Math.round(property.price / property.area)}/m²</span>
+                  <span className="font-medium">₺{Math.round(parseInt(displayProperty.price) / parseInt(displayProperty.area))}/m²</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-sm text-gray-600">Alan:</span>
-                  <span className="font-medium">{property.area} m²</span>
+                  <span className="font-medium">{displayProperty.area} m²</span>
                 </div>
                 <Separator />
                 <p className="text-xs text-gray-500">

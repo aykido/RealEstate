@@ -9,6 +9,7 @@ import Dashboard from "@/pages/Dashboard";
 import PropertyManagement from "@/pages/PropertyManagement";
 import UserManagement from "@/pages/UserManagement";
 import Admin from "@/pages/Admin";
+import PropertyDetail from "@/pages/PropertyDetail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -26,6 +27,15 @@ function Router() {
     <Switch>
       <Route path="/" component={Landing} />
       <Route path="/admin" component={Admin} />
+      <Route path="/property/:id">
+        {params => 
+          <PropertyDetail 
+            propertyId={params.id} 
+            onBack={() => window.location.href = '/'}
+            onEdit={isAuthenticated ? () => window.location.href = '/dashboard' : undefined}
+          />
+        }
+      </Route>
       {isAuthenticated && (
         <>
           <Route path="/dashboard" component={Dashboard} />
