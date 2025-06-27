@@ -1,0 +1,615 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import { insertPropertySchema } from "@shared/schema";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { MapPin, Upload, X, Plus } from "lucide-react";
+import { PropertyTypes, ListingTypes, Cities } from "@/types";
+import type { InsertProperty, PropertyWithDetails } from "@shared/schema";
+import { z } from "zod";
+
+const propertyFormSchema = insertPropertySchema.extend({
+  amenities: z.array(z.string()).optional(),
+  images: z.array(z.string()).optional(),
+  coordinates: z.object({
+    lat: z.number(),
+    lng: z.number(),
+  }).optional(),
+});
+
+type PropertyFormData = z.infer<typeof propertyFormSchema>;
+
+interface PropertyFormProps {
+  property?: PropertyWithDetails;
+  onSuccess?: () => void;
+}
+
+const commonAmenities = [
+  "Klima",
+  "Balkon",
+  "Asansör",
+  "Otopark",
+  "Güvenlik",
+  "Havuz",
+  "Spor Salonu",
+  "Bahçe",
+  "Teras",
+  "Şömine",
+  "Jakuzi",
+  "Sauna",
+  "Bulaşık Makinesi",
+  "Çamaşır Makinesi",
+  "Buzdolabı",
+  "Fırın",
+  "Doğalgaz",
+  "ADSL",
+  "Uydu",
+  "Güneş Enerjisi",
+];
+
+export default function PropertyForm({ property, onSuccess }: PropertyFormProps) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [selectedAmenities, setSelectedAmenities] = useState<string[]>(
+    property?.amenities as string[] || []
+  );
+  const [imageUrls, setImageUrls] = useState<string[]>(
+    property?.images?.map(img => img.imageUrl) || []
+  );
+  const [newImageUrl, setNewImageUrl] = useState("");
+
+  const { data: categories } = useQuery({
+    queryKey: ["/api/categories"],
+  });
+
+  const form = useForm<PropertyFormData>({
+    resolver: zodResolver(propertyFormSchema),
+    defaultValues: {
+      title: property?.title || "",
+      description: property?.description || "",
+      price: property?.price || "",
+      address: property?.address || "",
+      city: property?.city || "",
+      district: property?.district || "",
+      bedrooms: property?.bedrooms || undefined,
+      bathrooms: property?.bathrooms || undefined,
+      area: property?.area || "",
+      propertyType: property?.propertyType || "",
+      listingType: property?.listingType || "",
+      categoryId: property?.categoryId || undefined,
+      amenities: property?.amenities as string[] || [],
+      images: property?.images?.map(img => img.imageUrl) || [],
+      coordinates: property?.coordinates as { lat: number; lng: number } || undefined,
+    },
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async (data: PropertyFormData) => {
+      const propertyData = {
+        ...data,
+        amenities: selectedAmenities,
+        images: imageUrls,
+        userId: user?.id,
+      };
+      await apiRequest('POST', '/api/properties', propertyData);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
+      toast({
+        title: "Başarılı",
+        description: "İlan başarıyla oluşturuldu.",
+      });
+      onSuccess?.();
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error as Error)) {
+        toast({
+          title: "Yetkisiz Erişim",
+          description: "Giriş yapılıyor...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Hata",
+        description: "İlan oluşturulurken bir hata oluştu.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async (data: PropertyFormData) => {
+      const propertyData = {
+        ...data,
+        amenities: selectedAmenities,
+        images: imageUrls,
+      };
+      await apiRequest('PUT', `/api/properties/${property?.id}`, propertyData);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
+      toast({
+        title: "Başarılı",
+        description: "İlan başarıyla güncellendi.",
+      });
+      onSuccess?.();
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error as Error)) {
+        toast({
+          title: "Yetkisiz Erişim",
+          description: "Giriş yapılıyor...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Hata",
+        description: "İlan güncellenirken bir hata oluştu.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (data: PropertyFormData) => {
+    if (property) {
+      updateMutation.mutate(data);
+    } else {
+      createMutation.mutate(data);
+    }
+  };
+
+  const addAmenity = (amenity: string) => {
+    if (!selectedAmenities.includes(amenity)) {
+      setSelectedAmenities([...selectedAmenities, amenity]);
+    }
+  };
+
+  const removeAmenity = (amenity: string) => {
+    setSelectedAmenities(selectedAmenities.filter(a => a !== amenity));
+  };
+
+  const addImage = () => {
+    if (newImageUrl && !imageUrls.includes(newImageUrl)) {
+      setImageUrls([...imageUrls, newImageUrl]);
+      setNewImageUrl("");
+    }
+  };
+
+  const removeImage = (url: string) => {
+    setImageUrls(imageUrls.filter(img => img !== url));
+  };
+
+  const isPending = createMutation.isPending || updateMutation.isPending;
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <Tabs defaultValue="basic" className="w-full">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="basic">Temel Bilgiler</TabsTrigger>
+            <TabsTrigger value="details">Detaylar</TabsTrigger>
+            <TabsTrigger value="amenities">Özellikler</TabsTrigger>
+            <TabsTrigger value="images">Görseller</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="basic" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Temel Bilgiler</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="title"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>İlan Başlığı *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Örn: Deniz Manzaralı Lüks Villa" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="description"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Açıklama</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="İlan hakkında detaylı açıklama yazın..."
+                          rows={4}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="propertyType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Emlak Tipi *</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Emlak tipini seçin" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {Object.entries(PropertyTypes).map(([key, label]) => (
+                              <SelectItem key={key} value={key}>{label}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="listingType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>İlan Tipi *</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="İlan tipini seçin" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {Object.entries(ListingTypes).map(([key, label]) => (
+                              <SelectItem key={key} value={key}>{label}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="price"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Fiyat (₺) *</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="Örn: 2500000" 
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {categories && (
+                  <FormField
+                    control={form.control}
+                    name="categoryId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Kategori</FormLabel>
+                        <Select onValueChange={(value) => field.onChange(parseInt(value))} value={field.value?.toString()}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Kategori seçin" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {categories.map((category: any) => (
+                              <SelectItem key={category.id} value={category.id.toString()}>
+                                {category.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="details" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Konum ve Detaylar</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="address"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Adres *</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Tam adres bilgisini girin..."
+                          rows={2}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="city"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Şehir *</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Şehir seçin" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {Cities.map((city) => (
+                              <SelectItem key={city} value={city}>{city}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="district"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>İlçe</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Örn: Beşiktaş" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <Separator />
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="bedrooms"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Yatak Odası</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            placeholder="Oda sayısı"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="bathrooms"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Banyo</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            placeholder="Banyo sayısı"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="area"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Alan (m²)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            placeholder="Metrekare"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="amenities" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Özellikler</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <h4 className="font-medium">Seçilen Özellikler</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedAmenities.map((amenity) => (
+                      <Badge key={amenity} variant="default" className="flex items-center space-x-1">
+                        <span>{amenity}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeAmenity(amenity)}
+                          className="ml-1 hover:text-red-300"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-2">
+                  <h4 className="font-medium">Mevcut Özellikler</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+                    {commonAmenities.map((amenity) => (
+                      <Button
+                        key={amenity}
+                        type="button"
+                        variant={selectedAmenities.includes(amenity) ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => addAmenity(amenity)}
+                        disabled={selectedAmenities.includes(amenity)}
+                        className="justify-start"
+                      >
+                        {selectedAmenities.includes(amenity) ? (
+                          <X className="h-3 w-3 mr-1" />
+                        ) : (
+                          <Plus className="h-3 w-3 mr-1" />
+                        )}
+                        {amenity}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="images" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Görseller</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <h4 className="font-medium">Görsel URL'si Ekle</h4>
+                  <div className="flex space-x-2">
+                    <Input
+                      placeholder="https://example.com/image.jpg"
+                      value={newImageUrl}
+                      onChange={(e) => setNewImageUrl(e.target.value)}
+                    />
+                    <Button type="button" onClick={addImage}>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Ekle
+                    </Button>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-2">
+                  <h4 className="font-medium">Eklenen Görseller ({imageUrls.length})</h4>
+                  {imageUrls.length > 0 ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {imageUrls.map((url, index) => (
+                        <div key={index} className="relative group">
+                          <div className="aspect-video bg-gray-200 rounded-lg overflow-hidden">
+                            <img
+                              src={url}
+                              alt={`Görsel ${index + 1}`}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                const target = e.target as HTMLImageElement;
+                                target.style.display = 'none';
+                              }}
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => removeImage(url)}
+                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                          {index === 0 && (
+                            <Badge className="absolute bottom-2 left-2 bg-primary">
+                              Ana Görsel
+                            </Badge>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-8 text-gray-500">
+                      <Upload className="h-12 w-12 mx-auto mb-2 text-gray-400" />
+                      <p>Henüz görsel eklenmedi</p>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+
+        <div className="flex justify-end space-x-4 pt-6 border-t">
+          <Button type="button" variant="outline" onClick={onSuccess}>
+            İptal
+          </Button>
+          <Button type="submit" disabled={isPending}>
+            {isPending ? (
+              <div className="flex items-center space-x-2">
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                <span>Kaydediliyor...</span>
+              </div>
+            ) : (
+              <span>{property ? 'Güncelle' : 'Oluştur'}</span>
+            )}
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+}
