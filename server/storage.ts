@@ -20,7 +20,7 @@ import {
   type PropertyWithDetails,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, asc, and, or, like, count, sql } from "drizzle-orm";
+import { eq, desc, asc, and, or, like, count, sql, inArray } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
@@ -173,9 +173,13 @@ export class DatabaseStorage implements IStorage {
 
     // Get images for each property
     const propertyIds = propertiesData.map(p => p.property.id);
-    const images = propertyIds.length > 0 
-      ? await db.select().from(propertyImages).where(sql`${propertyImages.propertyId} = ANY(${propertyIds})`)
-      : [];
+    let images: any[] = [];
+    if (propertyIds.length > 0) {
+      for (const id of propertyIds) {
+        const propertyImages_ = await db.select().from(propertyImages).where(eq(propertyImages.propertyId, id));
+        images.push(...propertyImages_);
+      }
+    }
 
     // Get total count
     const [{ count: total }] = await db

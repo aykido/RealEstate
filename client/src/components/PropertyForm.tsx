@@ -100,10 +100,21 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
   const createMutation = useMutation({
     mutationFn: async (data: PropertyFormData) => {
       const propertyData = {
-        ...data,
+        title: data.title,
+        description: data.description || "",
+        price: data.price,
+        address: data.address,
+        city: data.city,
+        district: data.district || "",
+        area: data.area || "0",
+        propertyType: data.propertyType,
+        listingType: data.listingType,
+        bedrooms: data.bedrooms || null,
+        bathrooms: data.bathrooms || null,
         amenities: selectedAmenities,
-        images: imageUrls,
-        userId: user?.id,
+        coordinates: data.coordinates || null,
+        featured: false,
+        status: "active",
       };
       await apiRequest('POST', '/api/properties', propertyData);
     },
