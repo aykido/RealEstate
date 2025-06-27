@@ -24,16 +24,12 @@ function Router() {
 
   return (
     <Switch>
-      {!isAuthenticated ? (
+      <Route path="/" component={Landing} />
+      <Route path="/admin" component={Admin} />
+      {isAuthenticated && (
         <>
-          <Route path="/" component={Landing} />
-          <Route path="/admin" component={Admin} />
-        </>
-      ) : (
-        <>
-          <Route path="/" component={Dashboard} />
+          <Route path="/dashboard" component={Dashboard} />
           <Route path="/properties" component={PropertyManagement} />
-          <Route path="/admin" component={Admin} />
           {(user as any)?.role === 'admin' && (
             <Route path="/users" component={UserManagement} />
           )}

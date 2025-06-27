@@ -29,7 +29,7 @@ export default function Admin() {
   };
 
   const handleDashboard = () => {
-    window.location.href = "/";
+    window.location.href = "/dashboard";
   };
 
   if (isLoading) {
