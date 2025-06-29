@@ -75,10 +75,7 @@ export default function AdminProperties() {
 
   const toggleFeaturedMutation = useMutation({
     mutationFn: async (property: PropertyWithDetails) => {
-      await apiRequest('PUT', `/api/properties/${property.id}`, {
-        ...property,
-        featured: !property.featured
-      });
+      await apiRequest('PATCH', `/api/properties/${property.id}/featured`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/properties"] });

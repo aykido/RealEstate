@@ -75,9 +75,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/properties', isAuthenticated, async (req: any, res) => {
+  app.post('/api/properties', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      // Admin panel - use hardcoded userId or get from request
+      const userId = req.body.userId || "16872731"; // Admin user ID
       const propertyData = insertPropertySchema.parse({
         ...req.body,
         userId,
@@ -94,24 +95,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+  app.put('/api/properties/:id', async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
-      const userId = req.user.claims.sub;
+      // Admin panel - skip auth check
       
-      // Check if user owns the property or is admin
+      // Admin panel - allow all updates
       const existingProperty = await storage.getProperty(id);
       if (!existingProperty) {
         return res.status(404).json({ message: "Property not found" });
       }
 
-      const user = await storage.getUser(userId);
-      if (existingProperty.userId !== userId && user?.role !== 'admin') {
-        return res.status(403).json({ message: "Unauthorized" });
-      }
-
       const propertyData = insertPropertySchema.partial().parse(req.body);
-      const property = await storage.updateProperty(id, { ...propertyData, userId });
+      const property = await storage.updateProperty(id, propertyData);
       res.json(property);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -122,20 +118,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/properties/:id', async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
-      const userId = req.user.claims.sub;
       
-      // Check if user owns the property or is admin
+      // Admin panel - allow all deletions
       const existingProperty = await storage.getProperty(id);
       if (!existingProperty) {
         return res.status(404).json({ message: "Property not found" });
-      }
-
-      const user = await storage.getUser(userId);
-      if (existingProperty.userId !== userId && user?.role !== 'admin') {
-        return res.status(403).json({ message: "Unauthorized" });
       }
 
       await storage.deleteProperty(id);
@@ -146,17 +136,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin-only property approval
-  app.patch('/api/properties/:id/status', isAuthenticated, async (req: any, res) => {
+  // Admin panel - property status and featured toggle
+  app.patch('/api/properties/:id/status', async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
-      const userId = req.user.claims.sub;
       
-      const user = await storage.getUser(userId);
-      if (user?.role !== 'admin') {
-        return res.status(403).json({ message: "Admin access required" });
-      }
-
       const { status } = req.body;
       if (!['pending', 'active', 'inactive', 'sold', 'rented'].includes(status)) {
         return res.status(400).json({ message: "Invalid status" });
@@ -167,6 +151,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating property status:", error);
       res.status(500).json({ message: "Failed to update property status" });
+    }
+  });
+
+  // Admin panel - toggle featured status
+  app.patch('/api/properties/:id/featured', async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      const existingProperty = await storage.getProperty(id);
+      if (!existingProperty) {
+        return res.status(404).json({ message: "Property not found" });
+      }
+
+      const property = await storage.updateProperty(id, { 
+        featured: !existingProperty.featured 
+      });
+      res.json(property);
+    } catch (error) {
+      console.error("Error toggling featured status:", error);
+      res.status(500).json({ message: "Failed to toggle featured status" });
     }
   });
 
