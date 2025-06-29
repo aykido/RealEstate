@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { MapPin, Phone, Mail, Edit, ArrowLeft } from "lucide-react";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { MapPin, Phone, Mail, Edit, ArrowLeft, X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PropertyWithDetails } from "@shared/schema";
 
 interface PropertyDetailProps {
@@ -23,6 +24,8 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
     email: "",
     message: ""
   });
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [showImageModal, setShowImageModal] = useState(false);
 
   const { data: propertyData, isLoading } = useQuery({
     queryKey: [`/api/properties/${propertyId}`],
@@ -30,9 +33,6 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
   });
 
   const property = (propertyData as PropertyWithDetails);
-  console.log('PropertyDetail propertyData:', propertyData);
-  console.log('PropertyDetail property images:', property?.images);
-
   const displayProperty = property;
 
   if (isLoading) {
@@ -136,14 +136,25 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                 {Array.isArray(displayProperty.images) && displayProperty.images.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {displayProperty.images.map((image: any, index: number) => {
-                      const imageUrl = typeof image === 'string' ? image : image?.imageUrl || image?.url;
+                      const imageUrl = typeof image === 'string' ? image : image?.imageUrl;
                       return (
-                        <div key={index} className="relative">
+                        <div key={index} className="relative cursor-pointer group">
                           <img 
                             src={imageUrl} 
                             alt={`${displayProperty.title} - ${index + 1}`}
-                            className="w-full h-48 object-cover rounded-lg"
+                            className="w-full h-48 object-cover rounded-lg transition-transform group-hover:scale-105"
+                            onClick={() => {
+                              setSelectedImageIndex(index);
+                              setShowImageModal(true);
+                            }}
                           />
+                          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 rounded-lg transition-all flex items-center justify-center">
+                            <div className="opacity-0 group-hover:opacity-100 bg-white rounded-full p-2 transition-opacity">
+                              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                              </svg>
+                            </div>
+                          </div>
                         </div>
                       );
                     })}
@@ -294,6 +305,71 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
           </div>
         </div>
       </div>
+
+      {/* Image Modal */}
+      {showImageModal && displayProperty.images && displayProperty.images.length > 0 && (
+        <Dialog open={showImageModal} onOpenChange={setShowImageModal}>
+          <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-black border-0">
+            <div className="relative flex items-center justify-center h-full">
+              {/* Close Button */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute top-4 right-4 z-50 text-white hover:bg-white/20"
+                onClick={() => setShowImageModal(false)}
+              >
+                <X className="h-6 w-6" />
+              </Button>
+
+              {/* Previous Button */}
+              {displayProperty.images.length > 1 && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20"
+                  onClick={() => setSelectedImageIndex(prev => 
+                    prev === 0 ? displayProperty.images.length - 1 : prev - 1
+                  )}
+                >
+                  <ChevronLeft className="h-8 w-8" />
+                </Button>
+              )}
+
+              {/* Next Button */}
+              {displayProperty.images.length > 1 && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20"
+                  onClick={() => setSelectedImageIndex(prev => 
+                    prev === displayProperty.images.length - 1 ? 0 : prev + 1
+                  )}
+                >
+                  <ChevronRight className="h-8 w-8" />
+                </Button>
+              )}
+
+              {/* Image */}
+              <div className="w-full h-full flex items-center justify-center p-4">
+                <img
+                  src={typeof displayProperty.images[selectedImageIndex] === 'string' 
+                    ? displayProperty.images[selectedImageIndex] 
+                    : displayProperty.images[selectedImageIndex]?.imageUrl}
+                  alt={`${displayProperty.title} - ${selectedImageIndex + 1}`}
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+
+              {/* Image Counter */}
+              {displayProperty.images.length > 1 && (
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+                  {selectedImageIndex + 1} / {displayProperty.images.length}
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
