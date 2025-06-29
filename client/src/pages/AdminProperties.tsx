@@ -351,6 +351,10 @@ export default function AdminProperties() {
           setSelectedProperty(null);
         }
       }}>
+        {(() => {
+          console.log("Dialog rendering, showPropertyForm:", showPropertyForm, "selectedProperty:", selectedProperty);
+          return null;
+        })()}
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>İlan Düzenle: {selectedProperty?.title}</DialogTitle>
@@ -358,7 +362,7 @@ export default function AdminProperties() {
               Seçili ilanın bilgilerini düzenleyin.
             </DialogDescription>
           </DialogHeader>
-          {console.log("Dialog rendering, showPropertyForm:", showPropertyForm, "selectedProperty:", selectedProperty)}
+
           {selectedProperty ? (
             <div className="space-y-4">
               <div className="text-sm text-gray-600">

@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
+
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { isUnauthorizedError } from "@/lib/authUtils";
+
 import { insertPropertySchema } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,7 +73,6 @@ const commonAmenities = [
 ];
 
 export default function PropertyForm({ property, onSuccess }: PropertyFormProps) {
-  const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
@@ -144,17 +143,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
       onSuccess?.();
     },
     onError: (error) => {
-      if (isUnauthorizedError(error as Error)) {
-        toast({
-          title: "Yetkisiz Erişim",
-          description: "Giriş yapılıyor...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
+      console.error("Create property error:", error);
       toast({
         title: "Hata",
         description: "İlan oluşturulurken bir hata oluştu.",
@@ -181,17 +170,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
       onSuccess?.();
     },
     onError: (error) => {
-      if (isUnauthorizedError(error as Error)) {
-        toast({
-          title: "Yetkisiz Erişim",
-          description: "Giriş yapılıyor...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
+      console.error("Update property error:", error);
       toast({
         title: "Hata",
         description: "İlan güncellenirken bir hata oluştu.",
