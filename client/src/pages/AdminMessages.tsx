@@ -32,16 +32,32 @@ export default function AdminMessages({ onBack }: AdminMessagesProps) {
   const { data: activities, isLoading } = useQuery({
     queryKey: ['/api/activities'],
     select: (data: any[]) => {
+      console.log('All activities:', data);
+      
       // Filter only contact form submissions
-      return data.filter((activity: any) => 
-        activity.entityType === 'contact' && 
-        activity.action === 'İletişim formu gönderildi'
-      ).map((activity: any) => ({
-        ...activity,
-        details: typeof activity.details === 'string' 
-          ? JSON.parse(activity.details) 
-          : activity.details
-      }));
+      const contactActivities = data.filter((activity: any) => {
+        console.log('Activity:', activity);
+        return activity.entityType === 'contact' && 
+               activity.action === 'İletişim formu gönderildi';
+      }).map((activity: any) => {
+        let parsedDetails;
+        try {
+          parsedDetails = typeof activity.details === 'string' 
+            ? JSON.parse(activity.details) 
+            : activity.details;
+        } catch (e) {
+          console.error('Failed to parse details:', activity.details);
+          parsedDetails = activity.details;
+        }
+        
+        return {
+          ...activity,
+          details: parsedDetails
+        };
+      });
+      
+      console.log('Filtered contact activities:', contactActivities);
+      return contactActivities;
     }
   });
 
