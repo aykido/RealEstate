@@ -81,9 +81,89 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
     property?.amenities as string[] || []
   );
   const [imageUrls, setImageUrls] = useState<string[]>(
-    property?.images?.map(img => img.imageUrl) || []
+    Array.isArray(property?.images) 
+      ? property.images.map(img => typeof img === 'string' ? img : img.imageUrl || '') 
+      : []
   );
   const [newImageUrl, setNewImageUrl] = useState("");
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  // Dosya yükleme fonksiyonu
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Dosya tipi kontrolü
+    if (!file.type.startsWith('image/')) {
+      toast({
+        title: "Hata",
+        description: "Lütfen sadece resim dosyası seçin.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Dosya boyutu kontrolü (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      toast({
+        title: "Hata",
+        description: "Dosya boyutu 5MB'dan küçük olmalıdır.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setUploadingImage(true);
+
+    try {
+      // Base64'e çevir
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64String = reader.result as string;
+        setImageUrls(prev => [...prev, base64String]);
+        setUploadingImage(false);
+        toast({
+          title: "Başarılı",
+          description: "Resim başarıyla yüklendi.",
+        });
+      };
+      reader.readAsDataURL(file);
+    } catch (error) {
+      setUploadingImage(false);
+      toast({
+        title: "Hata",
+        description: "Resim yüklenirken bir hata oluştu.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  // URL ile resim ekleme
+  const addImageUrl = () => {
+    if (!newImageUrl.trim()) return;
+    
+    // Basit URL validasyonu
+    try {
+      new URL(newImageUrl);
+      setImageUrls(prev => [...prev, newImageUrl]);
+      setNewImageUrl("");
+      toast({
+        title: "Başarılı",
+        description: "Resim URL'si eklendi.",
+      });
+    } catch {
+      toast({
+        title: "Hata",
+        description: "Geçerli bir URL girin.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  // Resim silme
+  const removeImage = (index: number) => {
+    setImageUrls(prev => prev.filter((_, i) => i !== index));
+  };
 
   const { data: categories } = useQuery({
     queryKey: ["/api/categories"],
@@ -198,17 +278,6 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
 
   const removeAmenity = (amenity: string) => {
     setSelectedAmenities(selectedAmenities.filter(a => a !== amenity));
-  };
-
-  const addImage = () => {
-    if (newImageUrl && !imageUrls.includes(newImageUrl)) {
-      setImageUrls([...imageUrls, newImageUrl]);
-      setNewImageUrl("");
-    }
-  };
-
-  const removeImage = (url: string) => {
-    setImageUrls(imageUrls.filter(img => img !== url));
   };
 
   const isPending = createMutation.isPending || updateMutation.isPending;
@@ -554,7 +623,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
                           </div>
                           <button
                             type="button"
-                            onClick={() => removeImage(url)}
+                            onClick={() => removeImage(index)}
                             className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                           >
                             <X className="h-3 w-3" />
