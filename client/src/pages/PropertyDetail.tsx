@@ -25,11 +25,11 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
   });
 
   const { data: propertyData, isLoading } = useQuery({
-    queryKey: ["/api/properties", propertyId],
+    queryKey: [`/api/properties/${propertyId}`],
     enabled: !!propertyId
   });
 
-  const property = (propertyData as any);
+  const property = (propertyData as PropertyWithDetails);
   console.log('PropertyDetail propertyData:', propertyData);
   console.log('PropertyDetail property images:', property?.images);
 
@@ -46,7 +46,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
     );
   }
 
-  if (!displayProperty) {
+  if (!isLoading && !displayProperty) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -196,7 +196,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                   <div>
                     <span className="text-sm text-gray-600">İlan Tarihi:</span>
                     <p className="font-medium">
-                      {new Date(displayProperty.createdAt).toLocaleDateString('tr-TR')}
+                      {displayProperty.createdAt ? new Date(displayProperty.createdAt.toString()).toLocaleDateString('tr-TR') : 'Bilinmiyor'}
                     </p>
                   </div>
                   <div>
@@ -279,7 +279,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                 </div>
                 <div className="flex justify-between">
                   <span className="text-sm text-gray-600">m² Fiyatı:</span>
-                  <span className="font-medium">₺{Math.round(parseInt(displayProperty.price) / parseInt(displayProperty.area))}/m²</span>
+                  <span className="font-medium">₺{displayProperty.area && displayProperty.area !== "0" && displayProperty.area !== null ? Math.round(parseInt(displayProperty.price) / parseInt(displayProperty.area)) : 0}/m²</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-sm text-gray-600">Alan:</span>
