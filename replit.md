@@ -129,9 +129,12 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - PropertyDetail sayfasında görsel tıklama sorunu çözüldü
 - İletişim formu backend API'si eklendi
 - Spam koruması ile 5 dakikada 3 istek limiti
-- Admin panelinde "Gelen Mesajlar" yönetim sistemi
+- Admin panelinde "Gelen Mesajlar" yönetim sistemi tamamen çalışır durumda
 - Müşteri mesajları activity log'da saklanıyor ve admin tarafından görüntülenebiliyor
 - İletişim formu ile gelen mesajlar ayserbozalan@gmail.com adresine yönlendiriliyor
+- Admin auth header sistemi ile güvenli mesaj yönetimi
+- Müşteri iletişim bilgileri ve mesaj içerikleri admin panelinden görüntülenebiliyor
+- Telefon ve email ile direkt iletişim butonları eklendi
 
 ## Kullanıcı Tercihleri
 
