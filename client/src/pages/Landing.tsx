@@ -71,12 +71,12 @@ export default function Landing() {
             <p className="text-gray-500">İlanlar yükleniyor...</p>
           </div>
         ) : properties?.properties && properties.properties.length > 0 ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="properties-grid">
             {properties.properties.map((property: PropertyWithDetails) => (
               <PropertyCard 
                 key={property.id} 
                 property={property}
-                compact={true}
+                compact={false}
               />
             ))}
           </div>
