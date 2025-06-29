@@ -144,10 +144,8 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                             alt={`${displayProperty.title} - ${index + 1}`}
                             className="w-full h-48 object-cover rounded-lg transition-all hover:scale-105 hover:brightness-75"
                             onClick={() => {
-                              console.log('Image clicked!', index, 'showImageModal before:', showImageModal);
                               setSelectedImageIndex(index);
                               setShowImageModal(true);
-                              console.log('showImageModal after setState:', true);
                             }}
                           />
                           <div className="absolute top-2 right-2 bg-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -309,7 +307,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
       {/* Image Modal */}
       {showImageModal && displayProperty.images && displayProperty.images.length > 0 && (
         <div 
-          className="fixed inset-0 bg-red-500 bg-opacity-90 flex items-center justify-center"
+          className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center"
           style={{ zIndex: 9999, position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
         >
           {/* Close Button */}

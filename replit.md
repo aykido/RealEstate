@@ -123,6 +123,10 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Express body parser limiti 50MB'a artırıldı
 - Landing sayfası demo ilanları kaldırıldı, admin panelindeki gerçek ilanları gösteriyor
 - Admin middleware sistemi ile API güvenliği sağlandı
+- Görsel lightbox özelliği tamamen çalışır durumda
+- Modal overlay sistemi ile görseller büyük gösteriliyor
+- Ok tuşları ile görsel arası geçiş ve sayaç eklendi
+- PropertyDetail sayfasında görsel tıklama sorunu çözüldü
 
 ## Kullanıcı Tercihleri
 
