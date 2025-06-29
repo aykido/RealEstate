@@ -115,9 +115,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Property not found" });
       }
 
-      const propertyData = insertPropertySchema.partial().parse(req.body);
-      const property = await storage.updateProperty(id, propertyData);
-      res.json(property);
+      const { images, ...propertyData } = req.body;
+      const cleanPropertyData = insertPropertySchema.partial().parse(propertyData);
+      
+      // Update property
+      const property = await storage.updateProperty(id, cleanPropertyData);
+      
+      // Handle images if provided
+      if (images && Array.isArray(images)) {
+        await storage.updatePropertyImages(id, images);
+      }
+      
+      // Return updated property with images
+      const updatedPropertyWithImages = await storage.getProperty(id);
+      res.json(updatedPropertyWithImages);
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid data", errors: error.errors });

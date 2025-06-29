@@ -42,6 +42,7 @@ export interface IStorage {
   getProperty(id: number): Promise<PropertyWithDetails | undefined>;
   createProperty(property: InsertProperty): Promise<Property>;
   updateProperty(id: number, property: Partial<InsertProperty>): Promise<Property>;
+  updatePropertyImages(propertyId: number, images: any[]): Promise<void>;
   deleteProperty(id: number): Promise<void>;
   incrementPropertyViews(id: number): Promise<void>;
   
@@ -255,6 +256,24 @@ export class DatabaseStorage implements IStorage {
     });
 
     return updatedProperty;
+  }
+
+  async updatePropertyImages(propertyId: number, images: any[]): Promise<void> {
+    // Delete existing images
+    await db.delete(propertyImages).where(eq(propertyImages.propertyId, propertyId));
+    
+    // Insert new images
+    if (images.length > 0) {
+      const imageData = images.map((image, index) => ({
+        propertyId,
+        imageUrl: typeof image === 'string' ? image : image.imageUrl || image.url,
+        caption: typeof image === 'object' ? image.caption || null : null,
+        isPrimary: index === 0,
+        sortOrder: index + 1,
+      }));
+      
+      await db.insert(propertyImages).values(imageData);
+    }
   }
 
   async deleteProperty(id: number): Promise<void> {

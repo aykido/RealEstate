@@ -33,7 +33,6 @@ function Router() {
           <PropertyDetail 
             propertyId={params.id} 
             onBack={() => window.location.href = '/'}
-
           />
         }
       </Route>
