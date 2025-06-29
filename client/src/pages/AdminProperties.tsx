@@ -359,16 +359,26 @@ export default function AdminProperties() {
             </DialogDescription>
           </DialogHeader>
           {console.log("Dialog rendering, showPropertyForm:", showPropertyForm, "selectedProperty:", selectedProperty)}
-          {selectedProperty && (
-            <PropertyForm 
-              property={selectedProperty}
-              onSuccess={() => {
-                console.log("PropertyForm onSuccess called");
-                setShowPropertyForm(false);
-                setSelectedProperty(null);
-                queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
-              }}
-            />
+          {selectedProperty ? (
+            <div className="space-y-4">
+              <div className="text-sm text-gray-600">
+                İlan ID: {selectedProperty.id} | Başlık: {selectedProperty.title}
+              </div>
+              <PropertyForm 
+                key={selectedProperty.id}
+                property={selectedProperty}
+                onSuccess={() => {
+                  console.log("PropertyForm onSuccess called");
+                  setShowPropertyForm(false);
+                  setSelectedProperty(null);
+                  queryClient.invalidateQueries({ queryKey: ["/api/properties"] });
+                }}
+              />
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <p className="text-gray-500">İlan seçilmedi</p>
+            </div>
           )}
         </DialogContent>
       </Dialog>

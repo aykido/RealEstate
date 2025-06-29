@@ -76,6 +76,8 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  console.log("PropertyForm rendering with property:", property);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>(
     property?.amenities as string[] || []
   );
@@ -93,13 +95,13 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
     defaultValues: {
       title: property?.title || "",
       description: property?.description || "",
-      price: property?.price || "",
+      price: property?.price ? parseFloat(property.price).toString() : "",
       address: property?.address || "",
       city: property?.city || "",
       district: property?.district || "",
       bedrooms: property?.bedrooms || undefined,
       bathrooms: property?.bathrooms || undefined,
-      area: property?.area || "",
+      area: property?.area ? parseFloat(property.area).toString() : "",
       propertyType: property?.propertyType || "",
       listingType: property?.listingType || "",
       categoryId: property?.categoryId || undefined,
