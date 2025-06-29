@@ -30,6 +30,8 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
   });
 
   const property = (propertyData as any);
+  console.log('PropertyDetail propertyData:', propertyData);
+  console.log('PropertyDetail property images:', property?.images);
 
   const displayProperty = property;
 
