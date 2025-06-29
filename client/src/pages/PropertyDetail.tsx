@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,6 +20,7 @@ interface PropertyDetailProps {
 
 export default function PropertyDetail({ propertyId, onBack }: PropertyDetailProps) {
   const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
   const [contactForm, setContactForm] = useState({
     name: "",
     phone: "",
@@ -26,6 +29,44 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
   });
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [showImageModal, setShowImageModal] = useState(false);
+
+  // Contact form mutation
+  const contactMutation = useMutation({
+    mutationFn: async (formData: typeof contactForm) => {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          propertyId: propertyId
+        })
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Mesaj gönderilirken bir hata oluştu');
+      }
+      
+      return await response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Mesaj Gönderildi",
+        description: data.message,
+        variant: "default",
+      });
+      setContactForm({ name: "", phone: "", email: "", message: "" });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Hata",
+        description: error.message || "Mesaj gönderilirken bir hata oluştu",
+        variant: "destructive",
+      });
+    }
+  });
 
   const { data: propertyData, isLoading } = useQuery({
     queryKey: [`/api/properties/${propertyId}`],
@@ -60,10 +101,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Contact form submission logic
-    console.log("İletişim formu:", contactForm);
-    // Reset form
-    setContactForm({ name: "", phone: "", email: "", message: "" });
+    contactMutation.mutate(contactForm);
   };
 
   const formatPrice = (price: number) => {
@@ -266,8 +304,12 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                       rows={3}
                     />
                   </div>
-                  <Button type="submit" className="w-full bg-green-600 hover:bg-green-700">
-                    Gönder
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-green-600 hover:bg-green-700"
+                    disabled={contactMutation.isPending}
+                  >
+                    {contactMutation.isPending ? "Gönderiliyor..." : "Gönder"}
                   </Button>
                 </form>
               </CardContent>

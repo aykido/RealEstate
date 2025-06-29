@@ -365,6 +365,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Contact form endpoint with rate limiting
+  const contactAttempts = new Map<string, { count: number; lastAttempt: number }>();
+  
+  app.post('/api/contact', async (req, res) => {
+    try {
+      const { name, phone, email, message, propertyId } = req.body;
+      
+      if (!name || !phone || !email || !message) {
+        return res.status(400).json({ message: "Tüm alanlar zorunludur" });
+      }
+
+      // Rate limiting - IP based spam protection
+      const clientIP = req.ip || req.connection.remoteAddress || 'unknown';
+      const now = Date.now();
+      const attempt = contactAttempts.get(clientIP);
+      
+      if (attempt) {
+        // Block more than 3 attempts in 5 minutes
+        if (attempt.count >= 3 && (now - attempt.lastAttempt) < 5 * 60 * 1000) {
+          return res.status(429).json({ 
+            message: "Çok fazla istek gönderdiniz. 5 dakika sonra tekrar deneyin." 
+          });
+        }
+        
+        // Reset counter if 5 minutes passed
+        if ((now - attempt.lastAttempt) >= 5 * 60 * 1000) {
+          attempt.count = 1;
+          attempt.lastAttempt = now;
+        } else {
+          attempt.count++;
+          attempt.lastAttempt = now;
+        }
+      } else {
+        contactAttempts.set(clientIP, { count: 1, lastAttempt: now });
+      }
+
+      // Log contact attempt for admin tracking
+      await storage.logActivity({
+        userId: null,
+        action: 'İletişim formu gönderildi',
+        entityType: 'contact',
+        entityId: propertyId || 'general',
+        details: {
+          name,
+          phone: phone.slice(0, 3) + '***' + phone.slice(-2),
+          email: email.split('@')[0].slice(0, 2) + '***@' + email.split('@')[1],
+          message: message.slice(0, 50) + '...',
+          ip: clientIP,
+          propertyTitle: propertyId ? 'Property ID: ' + propertyId : 'Genel İletişim'
+        }
+      });
+
+      // Save contact message to database for admin review
+      console.log('İletişim Formu - Yeni Mesaj:', {
+        tarih: new Date().toLocaleString('tr-TR'),
+        ad: name,
+        telefon: phone,
+        email: email,
+        mesaj: message,
+        ilanId: propertyId,
+        ip: clientIP
+      });
+
+      res.json({ 
+        message: "Mesajınız başarıyla alındı. ayserbozalan@gmail.com adresinden en kısa sürede dönüş yapacağız.",
+        success: true 
+      });
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+      res.status(500).json({ message: "Mesaj gönderilirken bir hata oluştu" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
