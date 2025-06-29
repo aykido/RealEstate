@@ -280,6 +280,11 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
     setSelectedAmenities(selectedAmenities.filter(a => a !== amenity));
   };
 
+  // Add image from URL function
+  const addImage = () => {
+    addImageUrl();
+  };
+
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   return (
@@ -588,6 +593,24 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
+                  <h4 className="font-medium">Dosya Yükle</h4>
+                  <div className="flex items-center space-x-2">
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileUpload}
+                      className="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100"
+                      disabled={uploadingImage}
+                    />
+                    {uploadingImage && (
+                      <div className="text-sm text-gray-600">Yükleniyor...</div>
+                    )}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-2">
                   <h4 className="font-medium">Görsel URL'si Ekle</h4>
                   <div className="flex space-x-2">
                     <Input
@@ -596,7 +619,7 @@ export default function PropertyForm({ property, onSuccess }: PropertyFormProps)
                       onChange={(e) => setNewImageUrl(e.target.value)}
                     />
                     <Button type="button" onClick={addImage}>
-                      <Upload className="h-4 w-4 mr-2" />
+                      <Plus className="h-4 w-4 mr-2" />
                       Ekle
                     </Button>
                   </div>

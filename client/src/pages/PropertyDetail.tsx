@@ -131,35 +131,24 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                 <CardTitle>Fotoğraflar</CardTitle>
               </CardHeader>
               <CardContent>
-                {displayProperty.images && displayProperty.images.length > 0 ? (
+                {Array.isArray(displayProperty.images) && displayProperty.images.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {displayProperty.images.map((image: any, index: number) => (
-                      <div key={index} className="relative">
-                        <img 
-                          src={image.url} 
-                          alt={`${displayProperty.title} - ${index + 1}`}
-                          className="w-full h-48 object-cover rounded-lg"
-                        />
-                      </div>
-                    ))}
+                    {displayProperty.images.map((image: any, index: number) => {
+                      const imageUrl = typeof image === 'string' ? image : image?.imageUrl || image?.url;
+                      return (
+                        <div key={index} className="relative">
+                          <img 
+                            src={imageUrl} 
+                            alt={`${displayProperty.title} - ${index + 1}`}
+                            className="w-full h-48 object-cover rounded-lg"
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <img 
-                      src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop" 
-                      alt="Emlak Fotoğrafı"
-                      className="w-full h-48 object-cover rounded-lg"
-                    />
-                    <img 
-                      src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop" 
-                      alt="Emlak Fotoğrafı"
-                      className="w-full h-48 object-cover rounded-lg"
-                    />
-                    <img 
-                      src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop" 
-                      alt="Emlak Fotoğrafı"
-                      className="w-full h-48 object-cover rounded-lg"
-                    />
+                  <div className="text-center py-8 text-gray-500">
+                    <p>Henüz görsel eklenmedi</p>
                   </div>
                 )}
               </CardContent>
