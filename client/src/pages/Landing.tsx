@@ -1,8 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Shield, Phone } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { PropertyWithDetails } from "@shared/schema";
+import PropertyCard from "@/components/PropertyCard";
 
 export default function Landing() {
+  const { data: properties, isLoading } = useQuery<{ properties: PropertyWithDetails[]; total: number }>({
+    queryKey: ['/api/properties'],
+  });
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -55,121 +62,30 @@ export default function Landing() {
       {/* Featured Properties */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-gray-800">Öne Çıkan Araziler</h2>
-          <p className="text-gray-600">Farklı ihtiyaçlarınıza uygun kaliteli ve güvenilir arazi seçeneklerimize bakın:</p>
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">Mevcut Arazilerimiz</h2>
+          <p className="text-gray-600">Şahsımıza ait tapu araziler için güncel ilanlarımız:</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
-          <Card className="overflow-hidden">
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&h=250&fit=crop" 
-                alt="Merkez Arazi" 
-                className="w-full h-48 object-cover"
+        {isLoading ? (
+          <div className="text-center py-8">
+            <p className="text-gray-500">İlanlar yükleniyor...</p>
+          </div>
+        ) : properties?.properties && properties.properties.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {properties.properties.map((property: PropertyWithDetails) => (
+              <PropertyCard 
+                key={property.id} 
+                property={property}
+                compact={true}
               />
-              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
-                Satılık
-              </div>
-            </div>
-            <CardContent className="p-4">
-              <h3 className="font-bold text-lg mb-2">Merkez Arazi İmarlı Arsa</h3>
-              <div className="flex items-center text-gray-600 mb-2">
-                <MapPin className="h-4 w-4 mr-1" />
-                <span className="text-sm">Merkez Mahallesi, Cumhuriyet Caddesi No:45</span>
-              </div>
-              <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.250.000</div>
-              <Button 
-                className="w-full bg-green-600 hover:bg-green-700"
-                onClick={() => window.location.href = '/property/1'}
-              >
-                Detayları Gör
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="overflow-hidden">
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop" 
-                alt="Ticari Arsa" 
-                className="w-full h-48 object-cover"
-              />
-              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
-                Yatırım Değerli
-              </div>
-            </div>
-            <CardContent className="p-4">
-              <h3 className="font-bold text-lg mb-2">Ticari İmarlı Köşe Parseli</h3>
-              <div className="flex items-center text-gray-600 mb-2">
-                <MapPin className="h-4 w-4 mr-1" />
-                <span className="text-sm">Yenimahalle Mahallesi, Atatürk Bulvarı Üzeri</span>
-              </div>
-              <div className="text-orange-600 font-bold text-xl mb-3">₺ 1.200.000</div>
-              <Button 
-                className="w-full bg-green-600 hover:bg-green-700"
-                onClick={() => window.location.href = '/property/2'}
-              >
-                Detayları Gör
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-          <Card className="overflow-hidden">
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop" 
-                alt="Tarım Arazisi" 
-                className="w-full h-48 object-cover"
-              />
-              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
-                Organik Üretim
-              </div>
-            </div>
-            <CardContent className="p-4">
-              <h3 className="font-bold text-lg mb-2">Tarım Arazisi - Organik Üretime Uygun</h3>
-              <div className="flex items-center text-gray-600 mb-2">
-                <MapPin className="h-4 w-4 mr-1" />
-                <span className="text-sm">Küçük Mahalle, Tarım Bölgesi</span>
-              </div>
-              <div className="text-orange-600 font-bold text-xl mb-3">₺ 450.000</div>
-              <Button 
-                className="w-full bg-green-600 hover:bg-green-700"
-                onClick={() => window.location.href = '/property/3'}
-              >
-                Detayları Gör
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="overflow-hidden">
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop" 
-                alt="Villa Arsası" 
-                className="w-full h-48 object-cover"
-              />
-              <div className="absolute top-4 left-4 bg-green-600 text-white px-2 py-1 rounded text-sm font-medium">
-                Villa İmarlı
-              </div>
-            </div>
-            <CardContent className="p-4">
-              <h3 className="font-bold text-lg mb-2">Panoramik Manzaralı Villa Arsası</h3>
-              <div className="flex items-center text-gray-600 mb-2">
-                <MapPin className="h-4 w-4 mr-1" />
-                <span className="text-sm">Çamlıktepe Tepecik Mira. Sitesi</span>
-              </div>
-              <div className="text-orange-600 font-bold text-xl mb-3">₺ 850.000</div>
-              <Button 
-                className="w-full bg-green-600 hover:bg-green-700"
-                onClick={() => window.location.href = '/property/4'}
-              >
-                Detayları Gör
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">Henüz ilan bulunmamaktadır.</p>
+            <p className="text-gray-400 text-sm mt-2">Yeni ilanlar için takipte kalın.</p>
+          </div>
+        )}
       </div>
 
       {/* Why Choose Us */}

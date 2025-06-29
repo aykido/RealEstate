@@ -118,6 +118,11 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Admin paneli için güvenlik ekranı eklendi (kullanıcı: admin, şifre: 23142314)
 - localStorage tabanlı admin oturum yönetimi (24 saat geçerli)
 - AdminLogin bileşeni ile güvenli admin erişimi sağlandı
+- June 29, 2025: Görsel yükleme sistemi tamamlandı
+- Base64 ve URL tabanlı görsel ekleme özellikleri eklendi
+- Express body parser limiti 50MB'a artırıldı
+- Landing sayfası demo ilanları kaldırıldı, admin panelindeki gerçek ilanları gösteriyor
+- Admin middleware sistemi ile API güvenliği sağlandı
 
 ## Kullanıcı Tercihleri
 
