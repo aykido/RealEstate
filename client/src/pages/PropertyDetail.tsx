@@ -144,7 +144,6 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                             alt={`${displayProperty.title} - ${index + 1}`}
                             className="w-full h-48 object-cover rounded-lg transition-all hover:scale-105 hover:brightness-75"
                             onClick={() => {
-                              alert(`Görsel ${index + 1} tıklandı!`);
                               console.log('Image clicked!', index, 'showImageModal before:', showImageModal);
                               setSelectedImageIndex(index);
                               setShowImageModal(true);
@@ -309,7 +308,10 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
 
       {/* Image Modal */}
       {showImageModal && displayProperty.images && displayProperty.images.length > 0 && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center">
+        <div 
+          className="fixed inset-0 bg-red-500 bg-opacity-90 flex items-center justify-center"
+          style={{ zIndex: 9999, position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
+        >
           {/* Close Button */}
           <Button
             variant="ghost"
@@ -368,7 +370,8 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
 
           {/* Background click to close */}
           <div 
-            className="absolute inset-0 -z-10" 
+            className="absolute inset-0" 
+            style={{ zIndex: -1 }}
             onClick={() => setShowImageModal(false)}
           />
         </div>
