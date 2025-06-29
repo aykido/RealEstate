@@ -5,6 +5,17 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertPropertySchema, insertCategorySchema } from "@shared/schema";
 import { z } from "zod";
 
+// Admin panel middleware
+const adminAuth = (req: any, res: any, next: any) => {
+  // Check for admin session from localStorage simulation
+  const adminHeader = req.headers['x-admin-session'];
+  if (adminHeader === 'admin-logged-in') {
+    next();
+  } else {
+    res.status(401).json({ error: 'Admin access required' });
+  }
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
@@ -75,10 +86,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/properties', async (req: any, res) => {
+  app.post('/api/properties', adminAuth, async (req: any, res) => {
     try {
-      // Admin panel - use hardcoded userId or get from request
-      const userId = req.body.userId || "16872731"; // Admin user ID
+      // Admin panel - use admin user ID
+      const userId = "16872731"; // Admin user ID
       const propertyData = insertPropertySchema.parse({
         ...req.body,
         userId,
@@ -95,12 +106,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/properties/:id', async (req: any, res) => {
+  app.put('/api/properties/:id', adminAuth, async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
-      // Admin panel - skip auth check
       
-      // Admin panel - allow all updates
       const existingProperty = await storage.getProperty(id);
       if (!existingProperty) {
         return res.status(404).json({ message: "Property not found" });
@@ -118,11 +127,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/properties/:id', async (req: any, res) => {
+  app.delete('/api/properties/:id', adminAuth, async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
       
-      // Admin panel - allow all deletions
       const existingProperty = await storage.getProperty(id);
       if (!existingProperty) {
         return res.status(404).json({ message: "Property not found" });
@@ -137,7 +145,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin panel - property status and featured toggle
-  app.patch('/api/properties/:id/status', async (req: any, res) => {
+  app.patch('/api/properties/:id/status', adminAuth, async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
       
@@ -155,7 +163,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin panel - toggle featured status
-  app.patch('/api/properties/:id/featured', async (req: any, res) => {
+  app.patch('/api/properties/:id/featured', adminAuth, async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
       

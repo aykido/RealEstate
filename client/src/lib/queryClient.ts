@@ -12,9 +12,22 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  // Check for admin session
+  const isAdminLoggedIn = localStorage.getItem("adminLoggedIn") === "true";
+  const adminLoginTime = localStorage.getItem("adminLoginTime");
+  const isValidAdminSession = isAdminLoggedIn && adminLoginTime && 
+    (Date.now() - parseInt(adminLoginTime) < 24 * 60 * 60 * 1000);
+
+  const headers: any = data ? { "Content-Type": "application/json" } : {};
+  
+  // Add admin session header for admin panel
+  if (isValidAdminSession) {
+    headers["x-admin-session"] = "admin-logged-in";
+  }
+
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
