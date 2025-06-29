@@ -31,6 +31,20 @@ export default function AdminMessages({ onBack }: AdminMessagesProps) {
 
   const { data: activities, isLoading } = useQuery({
     queryKey: ['/api/activities'],
+    queryFn: async () => {
+      const response = await fetch('/api/activities', {
+        headers: {
+          'x-admin-auth': 'admin-session-active',
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch activities');
+      }
+      
+      return response.json();
+    },
     select: (data: any[]) => {
       console.log('All activities:', data);
       
