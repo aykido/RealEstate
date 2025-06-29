@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Shield, Settings, LogOut, Users, Home } from "lucide-react";
+import { Shield, Settings, LogOut, Users, Home, Mail } from "lucide-react";
 import AdminLogin from "./AdminLogin";
+import AdminMessages from "./AdminMessages";
 
 export default function Admin() {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentView, setCurrentView] = useState<'dashboard' | 'messages'>('dashboard');
 
   useEffect(() => {
     // Admin login kontrolü
@@ -54,6 +56,10 @@ export default function Admin() {
 
   if (!isAdminLoggedIn) {
     return <AdminLogin onLogin={handleLogin} />;
+  }
+
+  if (currentView === 'messages') {
+    return <AdminMessages onBack={() => setCurrentView('dashboard')} />;
   }
 
   return (
@@ -114,6 +120,27 @@ export default function Admin() {
                 onClick={() => window.location.href = "/admin/properties"}
               >
                 İlanları Yönet
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Gelen Mesajlar */}
+          <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader className="text-center">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Mail className="h-8 w-8 text-orange-600" />
+              </div>
+              <CardTitle className="text-xl">Gelen Mesajlar</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-gray-600 mb-6">
+                İletişim formundan gelen müşteri mesajlarını görüntüleyin
+              </p>
+              <Button 
+                className="w-full bg-orange-600 hover:bg-orange-700"
+                onClick={() => setCurrentView('messages')}
+              >
+                Mesajları Görüntüle
               </Button>
             </CardContent>
           </Card>
