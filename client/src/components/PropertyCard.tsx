@@ -26,7 +26,7 @@ export default function PropertyCard({
     ? (typeof property.images[0] === 'string' ? property.images[0] : property.images[0]?.imageUrl)
     : null;
   
-  console.log('PropertyCard images:', property.images, 'primaryImage:', primaryImage);
+
   const propertyTypeLabel = PropertyTypes[property.propertyType as keyof typeof PropertyTypes];
   const listingTypeLabel = ListingTypes[property.listingType as keyof typeof ListingTypes];
   const statusLabel = PropertyStatuses[property.status as keyof typeof PropertyStatuses];
