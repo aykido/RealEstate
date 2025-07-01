@@ -217,59 +217,17 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
               </CardContent>
             </Card>
 
-            {/* Property Details */}
+            {/* Property Details - Dynamic from Admin Panel */}
             <Card>
               <CardHeader>
                 <CardTitle>Arazi Detayları</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  <div>
-                    <span className="text-sm text-gray-600">İmar Durumu:</span>
-                    <p className="font-medium">
-                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
-                       displayProperty.amenities.find((item: any) => item.includes('İmar'))
-                        ? displayProperty.amenities.find((item: any) => item.includes('İmar'))
-                        : 'Konut İmarlı'}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-sm text-gray-600">Tapu Durumu:</span>
-                    <p className="font-medium">
-                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
-                       displayProperty.amenities.find((item: any) => item.includes('Tapu'))
-                        ? displayProperty.amenities.find((item: any) => item.includes('Tapu'))
-                        : 'Temiz Tapu'}
-                    </p>
-                  </div>
+                  {/* Basic Property Info */}
                   <div>
                     <span className="text-sm text-gray-600">Alan:</span>
                     <p className="font-medium">{displayProperty.area || '0'} m²</p>
-                  </div>
-                  <div>
-                    <span className="text-sm text-gray-600">Durum:</span>
-                    <Badge variant="default" className="bg-green-600">
-                      {displayProperty.status === 'active' ? 'Satışta' : 
-                       displayProperty.status === 'sold' ? 'Satıldı' :
-                       displayProperty.status === 'pending' ? 'Onay Bekliyor' : 'Pasif'}
-                    </Badge>
-                  </div>
-                  <div>
-                    <span className="text-sm text-gray-600">İlan Tarihi:</span>
-                    <p className="font-medium">
-                      {displayProperty.createdAt ? new Date(displayProperty.createdAt.toString()).toLocaleDateString('tr-TR') : 'Bilinmiyor'}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-sm text-gray-600">Altyapı:</span>
-                    <p className="font-medium">
-                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
-                       displayProperty.amenities.find((item: any) => item.includes('Altyapı') || item.includes('Elektrik') || item.includes('Su'))
-                        ? displayProperty.amenities.filter((item: any) => 
-                            item.includes('Altyapı') || item.includes('Elektrik') || item.includes('Su') || 
-                            item.includes('Doğalgaz') || item.includes('İnternet')).join(', ')
-                        : 'Elektrik, Su, Doğalgaz Hazır'}
-                    </p>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Emlak Tipi:</span>
@@ -293,7 +251,53 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                       {displayProperty.district ? `${displayProperty.district}, ${displayProperty.city}` : displayProperty.city}
                     </p>
                   </div>
+                  <div>
+                    <span className="text-sm text-gray-600">Durum:</span>
+                    <Badge variant="default" className="bg-green-600">
+                      {displayProperty.status === 'active' ? 'Satışta' : 
+                       displayProperty.status === 'sold' ? 'Satıldı' :
+                       displayProperty.status === 'pending' ? 'Onay Bekliyor' : 'Pasif'}
+                    </Badge>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">İlan Tarihi:</span>
+                    <p className="font-medium">
+                      {displayProperty.createdAt ? new Date(displayProperty.createdAt.toString()).toLocaleDateString('tr-TR') : 'Bilinmiyor'}
+                    </p>
+                  </div>
+                  
+                  {/* Room details for houses/apartments */}
+                  {(displayProperty.propertyType === 'ev' || displayProperty.propertyType === 'daire') && (
+                    <>
+                      {displayProperty.bedrooms && (
+                        <div>
+                          <span className="text-sm text-gray-600">Yatak Odası:</span>
+                          <p className="font-medium">{displayProperty.bedrooms}</p>
+                        </div>
+                      )}
+                      {displayProperty.bathrooms && (
+                        <div>
+                          <span className="text-sm text-gray-600">Banyo:</span>
+                          <p className="font-medium">{displayProperty.bathrooms}</p>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
+                
+                {/* Amenities/Features from Admin Panel */}
+                {displayProperty.amenities && Array.isArray(displayProperty.amenities) && displayProperty.amenities.length > 0 && (
+                  <div className="mt-6">
+                    <h4 className="font-medium mb-3">Özellikler</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {displayProperty.amenities.map((amenity: string, index: number) => (
+                        <Badge key={index} variant="outline" className="text-xs">
+                          {amenity}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
