@@ -141,17 +141,17 @@ export default function Landing() {
               size="lg" 
               variant="secondary"
               className="bg-white text-green-600 hover:bg-gray-100"
-              onClick={() => window.location.href = 'tel:05321234567'}
+              onClick={() => window.location.href = 'tel:05301185293'}
             >
-              Bizimle iletişime geçin
+              Bizimle İletişime Geçin: 0 530 118 5293
             </Button>
             <Button 
               size="lg" 
               variant="outline"
-              className="border-white text-white hover:bg-white hover:text-green-600"
+              className="border-white bg-transparent text-white hover:bg-white hover:text-green-600 font-medium"
               onClick={() => window.location.href = 'mailto:ayserbozalan@gmail.com'}
             >
-              E-mail: ayserbozalan@gmail.com
+              📧 E-mail: ayserbozalan@gmail.com
             </Button>
           </div>
         </div>

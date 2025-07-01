@@ -140,6 +140,8 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - PropertyForm'da arazi özelliklerine özel amenities seçenekleri eklendi (İmar durumu, tapu durumu, altyapı)
 - PropertyDetail sayfasında İletişim Formu en alta taşındı
 - Hızlı Bilgiler bölümü üstte konumlandırıldı
+- Landing sayfasında telefon numarası "0 530 118 5293" olarak güncellendi
+- Email butonuna emoji ve bg-transparent eklenerek görünürlük artırıldı
 
 ## Kullanıcı Tercihleri
 
