@@ -303,9 +303,9 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="space-y-6 flex flex-col">
             {/* Contact Form */}
-            <Card>
+            <Card className="order-2">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Mail className="h-5 w-5 mr-2 text-green-600" />
@@ -363,7 +363,7 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
             </Card>
 
             {/* Quick Info */}
-            <Card>
+            <Card className="order-1">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Phone className="h-5 w-5 mr-2 text-green-600" />
