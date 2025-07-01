@@ -142,6 +142,8 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Hızlı Bilgiler bölümü üstte konumlandırıldı
 - Landing sayfasında telefon numarası "0 530 118 5293" olarak güncellendi
 - Email butonuna emoji ve bg-transparent eklenerek görünürlük artırıldı
+- Ana sayfa başlığı "Yatırım Getirisi Yüksek Araziler İçin Bizimle İrtibata Geçin" olarak değiştirildi
+- Ana sayfa açıklaması "Şahsımıza ait tapulu araziler için ilanlarımız aşağıdadır" olarak sadeleştirildi
 
 ## Kullanıcı Tercihleri
 

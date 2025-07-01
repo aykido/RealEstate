@@ -34,13 +34,11 @@ export default function Landing() {
       <div className="bg-gradient-to-r from-green-600 to-green-700 text-white py-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Kaliteli Araziler İçin<br />
-            Güvenilir Adres
+            Yatırım Getirisi Yüksek Araziler İçin<br />
+            Bizimle İrtibata Geçin
           </h1>
           <p className="text-lg md:text-xl mb-8 text-green-100">
-            Şahsımıza ait tapu araziler için ilanlarımız aşağıdadır.<br />
-            İmarlı arsalardan tarım arazilerine, yatırım fırsatlarından dream<br />
-            projelerinize uygun araziler burada.
+            Şahsımıza ait tapulu araziler için ilanlarımız aşağıdadır.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <div className="flex items-center space-x-2">
