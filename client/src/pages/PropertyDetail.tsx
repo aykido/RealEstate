@@ -303,9 +303,37 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6 flex flex-col">
+          <div className="space-y-6">
+            {/* Quick Info */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Phone className="h-5 w-5 mr-2 text-green-600" />
+                  Hızlı Bilgiler
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex justify-between">
+                  <span className="text-sm text-gray-600">Fiyat:</span>
+                  <span className="font-bold text-green-600">{formatPrice(parseInt(displayProperty.price))}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-gray-600">m² Fiyatı:</span>
+                  <span className="font-medium">₺{displayProperty.area && displayProperty.area !== "0" && displayProperty.area !== null ? Math.round(parseInt(displayProperty.price) / parseInt(displayProperty.area)) : 0}/m²</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-gray-600">Alan:</span>
+                  <span className="font-medium">{displayProperty.area} m²</span>
+                </div>
+                <Separator />
+                <p className="text-xs text-gray-500">
+                  Detaylı bilgi ve yer görme randevusu için iletişime geçin.
+                </p>
+              </CardContent>
+            </Card>
+
             {/* Contact Form */}
-            <Card className="order-2">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Mail className="h-5 w-5 mr-2 text-green-600" />
@@ -359,34 +387,6 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                     {contactMutation.isPending ? "Gönderiliyor..." : "Gönder"}
                   </Button>
                 </form>
-              </CardContent>
-            </Card>
-
-            {/* Quick Info */}
-            <Card className="order-1">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Phone className="h-5 w-5 mr-2 text-green-600" />
-                  Hızlı Bilgiler
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-sm text-gray-600">Fiyat:</span>
-                  <span className="font-bold text-green-600">{formatPrice(parseInt(displayProperty.price))}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-gray-600">m² Fiyatı:</span>
-                  <span className="font-medium">₺{displayProperty.area && displayProperty.area !== "0" && displayProperty.area !== null ? Math.round(parseInt(displayProperty.price) / parseInt(displayProperty.area)) : 0}/m²</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-gray-600">Alan:</span>
-                  <span className="font-medium">{displayProperty.area} m²</span>
-                </div>
-                <Separator />
-                <p className="text-xs text-gray-500">
-                  Detaylı bilgi ve yer görme randevusu için iletişime geçin.
-                </p>
               </CardContent>
             </Card>
           </div>

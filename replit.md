@@ -135,6 +135,11 @@ Realify, React, Express.js ve PostgreSQL ile inşa edilmiş modern bir Türk eml
 - Admin auth header sistemi ile güvenli mesaj yönetimi
 - Müşteri iletişim bilgileri ve mesaj içerikleri admin panelinden görüntülenebiliyor
 - Telefon ve email ile direkt iletişim butonları eklendi
+- July 01, 2025: Arazi Detayları statik bölümü kaldırıldı
+- Admin panelindeki özellikler dinamik olarak PropertyDetail sayfasında gösteriliyor
+- PropertyForm'da arazi özelliklerine özel amenities seçenekleri eklendi (İmar durumu, tapu durumu, altyapı)
+- PropertyDetail sayfasında İletişim Formu en alta taşındı
+- Hızlı Bilgiler bölümü üstte konumlandırıldı
 
 ## Kullanıcı Tercihleri
 
