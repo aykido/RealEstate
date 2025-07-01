@@ -226,19 +226,33 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   <div>
                     <span className="text-sm text-gray-600">İmar Durumu:</span>
-                    <p className="font-medium">Konut İmarlı</p>
+                    <p className="font-medium">
+                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
+                       displayProperty.amenities.find((item: any) => item.includes('İmar'))
+                        ? displayProperty.amenities.find((item: any) => item.includes('İmar'))
+                        : 'Konut İmarlı'}
+                    </p>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Tapu Durumu:</span>
-                    <p className="font-medium">Temiz Tapu</p>
+                    <p className="font-medium">
+                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
+                       displayProperty.amenities.find((item: any) => item.includes('Tapu'))
+                        ? displayProperty.amenities.find((item: any) => item.includes('Tapu'))
+                        : 'Temiz Tapu'}
+                    </p>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Alan:</span>
-                    <p className="font-medium">{displayProperty.area} m²</p>
+                    <p className="font-medium">{displayProperty.area || '0'} m²</p>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Durum:</span>
-                    <Badge variant="default" className="bg-green-600">Satışta</Badge>
+                    <Badge variant="default" className="bg-green-600">
+                      {displayProperty.status === 'active' ? 'Satışta' : 
+                       displayProperty.status === 'sold' ? 'Satıldı' :
+                       displayProperty.status === 'pending' ? 'Onay Bekliyor' : 'Pasif'}
+                    </Badge>
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">İlan Tarihi:</span>
@@ -248,7 +262,36 @@ export default function PropertyDetail({ propertyId, onBack }: PropertyDetailPro
                   </div>
                   <div>
                     <span className="text-sm text-gray-600">Altyapı:</span>
-                    <p className="font-medium">Elektrik, Su, Doğalgaz Hazır</p>
+                    <p className="font-medium">
+                      {displayProperty.amenities && Array.isArray(displayProperty.amenities) && 
+                       displayProperty.amenities.find((item: any) => item.includes('Altyapı') || item.includes('Elektrik') || item.includes('Su'))
+                        ? displayProperty.amenities.filter((item: any) => 
+                            item.includes('Altyapı') || item.includes('Elektrik') || item.includes('Su') || 
+                            item.includes('Doğalgaz') || item.includes('İnternet')).join(', ')
+                        : 'Elektrik, Su, Doğalgaz Hazır'}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">Emlak Tipi:</span>
+                    <p className="font-medium">
+                      {displayProperty.propertyType === 'arsa' ? 'Arsa' :
+                       displayProperty.propertyType === 'arazi' ? 'Arazi' :
+                       displayProperty.propertyType === 'ev' ? 'Ev' :
+                       displayProperty.propertyType === 'daire' ? 'Daire' : 'Arsa'}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">İlan Türü:</span>
+                    <p className="font-medium">
+                      {displayProperty.listingType === 'satilik' ? 'Satılık' :
+                       displayProperty.listingType === 'kiralik' ? 'Kiralık' : 'Satılık'}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">Konum:</span>
+                    <p className="font-medium">
+                      {displayProperty.district ? `${displayProperty.district}, ${displayProperty.city}` : displayProperty.city}
+                    </p>
                   </div>
                 </div>
               </CardContent>

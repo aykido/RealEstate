@@ -50,26 +50,45 @@ interface PropertyFormProps {
 }
 
 const commonAmenities = [
-  "Klima",
-  "Balkon",
-  "Asansör",
-  "Otopark",
+  // İmar ve Tapu Durumu
+  "Konut İmarlı",
+  "Ticari İmarlı", 
+  "Sanayi İmarlı",
+  "Tarımsal İmarlı",
+  "Temiz Tapu",
+  "Müstakil Tapu",
+  "Hisseli Tapu",
+  "Kat Mülkiyeti",
+  
+  // Altyapı
+  "Elektrik Altyapısı",
+  "Su Altyapısı",
+  "Doğalgaz Altyapısı",
+  "Kanalizasyon Altyapısı",
+  "Telefon Altyapısı",
+  "İnternet Altyapısı",
+  "Yol Altyapısı",
+  
+  // Arazi Özellikleri
+  "Düz Arazi",
+  "Eğimli Arazi",
+  "Meyilli Arazi",
+  "Köşe Parselli",
+  "Ana Cadde Üzeri",
+  "Deniz Manzaralı",
+  "Şehir Manzaralı",
+  "Doğa Manzaralı",
+  
+  // Genel Özellikler
   "Güvenlik",
+  "Otopark",
+  "Bahçe",
   "Havuz",
   "Spor Salonu",
-  "Bahçe",
+  "Klima",
+  "Balkon",
   "Teras",
   "Şömine",
-  "Jakuzi",
-  "Sauna",
-  "Bulaşık Makinesi",
-  "Çamaşır Makinesi",
-  "Buzdolabı",
-  "Fırın",
-  "Doğalgaz",
-  "ADSL",
-  "Uydu",
-  "Güneş Enerjisi",
 ];
 
 export default function PropertyForm({ property, onSuccess }: PropertyFormProps) {
