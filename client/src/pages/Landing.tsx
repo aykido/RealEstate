@@ -6,8 +6,11 @@ import { PropertyWithDetails } from "@shared/schema";
 import PropertyCard from "@/components/PropertyCard";
 
 export default function Landing() {
-  const { data: properties, isLoading } = useQuery<{ properties: PropertyWithDetails[]; total: number }>({
-    queryKey: ['/api/properties'],
+  const { data: properties, isLoading } = useQuery<{
+    properties: PropertyWithDetails[];
+    total: number;
+  }>({
+    queryKey: ["/api/properties"],
   });
 
   return (
@@ -20,7 +23,9 @@ export default function Landing() {
               <span className="text-white font-bold text-sm">A</span>
             </div>
             <span className="text-xl font-bold text-gray-800">AraziSat</span>
-            <span className="text-sm text-gray-500">Ayser BOZALAN</span>
+            <span className="text-sm font-bold text-gray-800">
+              (Ayser BOZALAN)
+            </span>
           </div>
           <div className="flex items-center space-x-4">
             <Button variant="ghost" size="sm">
@@ -34,7 +39,8 @@ export default function Landing() {
       <div className="bg-gradient-to-r from-green-600 to-green-700 text-white py-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Yatırım Getirisi Yüksek Araziler İçin<br />
+            Yatırım Getirisi Yüksek Araziler İçin
+            <br />
             Bizimle İrtibata Geçin
           </h1>
           <p className="text-lg md:text-xl mb-8 text-green-100">
@@ -43,15 +49,15 @@ export default function Landing() {
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <div className="flex items-center space-x-2">
               <span>📍</span>
-              <span>15+ Yıl Deneyim</span>
+              <span>15+ Yıl Bölgede Deneyim</span>
             </div>
             <div className="flex items-center space-x-2">
               <span>🛡️</span>
-              <span>Güvenilir İşlemler</span>
+              <span>Güvenilir ve şeffaf İşlemler</span>
             </div>
             <div className="flex items-center space-x-2">
               <span>🏆</span>
-              <span>Hızlı Hizmet</span>
+              <span>Hızlı Çözümler</span>
             </div>
           </div>
         </div>
@@ -60,8 +66,12 @@ export default function Landing() {
       {/* Featured Properties */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-gray-800">Mevcut Arazilerimiz</h2>
-          <p className="text-gray-600">Şahsımıza ait tapu araziler için güncel ilanlarımız:</p>
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">
+            Mevcut Arazilerimiz
+          </h2>
+          <p className="text-gray-600">
+            Şahsımıza ait tapulu araziler için güncel ilanlarımız:
+          </p>
         </div>
 
         {isLoading ? (
@@ -71,8 +81,8 @@ export default function Landing() {
         ) : properties?.properties && properties.properties.length > 0 ? (
           <div className="properties-grid">
             {properties.properties.map((property: PropertyWithDetails) => (
-              <PropertyCard 
-                key={property.id} 
+              <PropertyCard
+                key={property.id}
                 property={property}
                 compact={false}
               />
@@ -81,7 +91,9 @@ export default function Landing() {
         ) : (
           <div className="text-center py-12">
             <p className="text-gray-500 text-lg">Henüz ilan bulunmamaktadır.</p>
-            <p className="text-gray-400 text-sm mt-2">Yeni ilanlar için takipte kalın.</p>
+            <p className="text-gray-400 text-sm mt-2">
+              Yeni ilanlar için takipte kalın.
+            </p>
           </div>
         )}
       </div>
@@ -90,7 +102,9 @@ export default function Landing() {
       <div className="bg-gray-50 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4 text-gray-800">Neden AraziSat?</h2>
+            <h2 className="text-3xl font-bold mb-4 text-gray-800">
+              Neden AraziSat?
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -100,7 +114,8 @@ export default function Landing() {
               </div>
               <h3 className="font-bold text-lg mb-2">Stratejik Konumlar</h3>
               <p className="text-gray-600 text-sm">
-                Yatırım değeri yüksek, gelişmeye açık bölgelerdeki kaliteli arsalar
+                Yatırım değeri yüksek, gelişmeye açık bölgelerdeki kaliteli
+                arsalar
               </p>
             </div>
 
@@ -110,7 +125,8 @@ export default function Landing() {
               </div>
               <h3 className="font-bold text-lg mb-2">Güvenilir İşlemler</h3>
               <p className="text-gray-600 text-sm">
-                Tüm tapılar yasal güvence ile şeffaf süreçlerle güvenli alışveriş imkanı
+                Tüm tapılar yasal güvence ile şeffaf süreçlerle güvenli
+                alışveriş imkanı
               </p>
             </div>
 
@@ -130,24 +146,29 @@ export default function Landing() {
       {/* Contact CTA */}
       <div className="bg-green-600 text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Hayalinizdeki Araziyi Bulun</h2>
+          <h2 className="text-3xl font-bold mb-4">
+            Hayalinizdeki Araziyi Bulun
+          </h2>
           <p className="text-lg text-green-100 mb-8">
-            Size özel arazi çözümleri için bizimle iletişime geçin.
+            Hissedarı olduğumuz özel arazi çözümleri için bizimle iletişime
+            geçin.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               variant="secondary"
               className="bg-white text-green-600 hover:bg-gray-100"
-              onClick={() => window.location.href = 'tel:05301185293'}
+              onClick={() => (window.location.href = "tel:05301185293")}
             >
               Bizimle İletişime Geçin: 0 530 118 5293
             </Button>
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               variant="outline"
               className="border-white bg-transparent text-white hover:bg-white hover:text-green-600 font-medium"
-              onClick={() => window.location.href = 'mailto:ayserbozalan@gmail.com'}
+              onClick={() =>
+                (window.location.href = "mailto:ayserbozalan@gmail.com")
+              }
             >
               📧 E-mail: ayserbozalan@gmail.com
             </Button>
@@ -164,9 +185,7 @@ export default function Landing() {
             </div>
             <span className="text-lg font-bold">AraziSat</span>
           </div>
-          <p className="text-gray-400 text-sm mb-4">
-            Hazırlayan Aykut BOZALAN
-          </p>
+          <p className="text-gray-400 text-sm mb-4">Hazırlayan Aykut BOZALAN</p>
         </div>
       </footer>
     </div>
